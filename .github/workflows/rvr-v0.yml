@@ -133,3 +133,21 @@ jobs:
 
       - name: Run focused external-profile test
         run: python profiles/judge-protocol-rvr-v0/test_profile.py
+
+  brainchain-erc8510-day-record-profile:
+    name: "External profile: BrainChain ERC-8510 day record"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      - name: Run exact external-profile gate
+        run: python profiles/brainchain-erc8510-day-record-v0/adapter.py --check
+
+      - name: Run focused external-profile test
+        run: python profiles/brainchain-erc8510-day-record-v0/test_profile.py

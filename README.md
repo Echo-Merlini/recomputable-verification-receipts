@@ -55,6 +55,10 @@ or package identities:
   which re-derives an evaluator's ruling under its four deterministic checks
   from a chain snapshot frozen at a named block and the deliverable bytes,
   without claiming chain canonicality;
+- the [executable BrainChain ERC-8510 day record profile](profiles/brainchain-erc8510-day-record-v0/README.md),
+  which checks an inference receipt against its pinned signer, its day list and
+  the day record in a committed capture of BrainChain's logs, without claiming
+  RPC independence, finality or log completeness;
 - the preserved [pre-ERC Magicians proposal source](docs/proposals/RVR_MAGICIANS_PROPOSAL.md),
   retained as discussion history rather than current status.
 

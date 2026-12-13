@@ -1,0 +1,424 @@
+{
+  "schema": "brainchain.erc8510.day-record.vectors.v0",
+  "license": "CC0-1.0",
+  "description": "Conformance vectors for brainchain-erc8510-day-record-v0. The base case is BrainChain's ERC-8510 receipt of 19 November 2026, its day list as served, and a capture of the day record logged on BrainChain (eip155:274663) in block 3719. Every other case changes one thing in that evidence. None of this file is read during recomputation.",
+  "sources": {
+    "registration": {
+      "path": "profiles/brainchain-erc8510-day-record-v0/upstream/brainchain.json",
+      "byteLength": "1416",
+      "sha256": "ba5e8b91434854969526c8a50cc79bfe37e0a2f6de6ebfc304067abdd5e341bf",
+      "url": "https://usebrainchain.com/agents/brainchain.json",
+      "servedLastModified": "2026-12-10",
+      "role": "The ERC-8004 registration file named by tokenURI of identities 20423 and 20726. Its inference-receipts service names the signer this profile pins."
+    },
+    "dayList": {
+      "path": "profiles/brainchain-erc8510-day-record-v0/upstream/day-list-2026-11-19.json",
+      "byteLength": "1109",
+      "sha256": "4ff43234fcc1c0a93be8ec640eb25eb81f12ea89f8ca7ce238b10db7d6acab3e",
+      "url": "https://inference.usebrainchain.com/v1/receipts/2026-11-19",
+      "role": "The 19 November 2026 day list, exact bytes as served."
+    },
+    "otherDayList": {
+      "path": "profiles/brainchain-erc8510-day-record-v0/upstream/day-list-2026-11-24.json",
+      "byteLength": "1130",
+      "sha256": "cef0a950f1f7aeca284da37da58687d9baa75dde5bef97a1b75f091bb2b1dc75",
+      "url": "https://inference.usebrainchain.com/v1/receipts/2026-11-24",
+      "role": "The 24 November 2026 day list; its receipt is the non-member vector."
+    },
+    "chainCapture": {
+      "path": "profiles/brainchain-erc8510-day-record-v0/upstream/chain-274663-capture.json",
+      "byteLength": "11583",
+      "sha256": "f492c868d4a8af5f4e51360d707d0d30332c87f1869e766394ae2415621afb93",
+      "role": "JSON-RPC answers from https://rpc.usebrainchain.com for eip155:274663, in rvr-canonical-json-v0: chain id, head, the headers of blocks 3699, 3700, 3717 and 3719, and every Inscribed log of the records contract from block 3699 to 3719."
+    },
+    "ercSpecification": {
+      "path": "profiles/brainchain-erc8510-day-record-v0/upstream/erc-8510/erc-8510.md",
+      "byteLength": "24867",
+      "sha256": "765f006bccb5ec72da734e6687d696253dadc43d4524dd99ecb6e5b194dcf5a6",
+      "gitBlob": "bdc5ca20e269990128ad8b59c80da7dfc479d6e4",
+      "upstream": "https://github.com/kurokawasato/ERCs/blob/877bacb487014894755306701ca5b5a94b2cfba8/ERCS/erc-8510.md"
+    },
+    "ercReader": {
+      "path": "profiles/brainchain-erc8510-day-record-v0/upstream/erc-8510/receipts.mjs",
+      "byteLength": "23065",
+      "sha256": "ab1539f86f6c9449927b64dc9aeec36d390009b2354416ba8b682c9697336f7b",
+      "gitBlob": "7b836d3570548406b4feabc294e44d8e4bdb7721",
+      "upstream": "https://github.com/kurokawasato/ERCs/blob/877bacb487014894755306701ca5b5a94b2cfba8/assets/erc-8510/receipts.mjs"
+    },
+    "ercVectors": {
+      "path": "profiles/brainchain-erc8510-day-record-v0/upstream/erc-8510/vectors.json",
+      "byteLength": "73610",
+      "sha256": "bd22e68103582ed5fb087657bd4e2cbb2eac521f2ab642ee603b08c3e3a26b62",
+      "gitBlob": "14e4d8cacea8116698498a2c6d8b624731de40e5",
+      "upstream": "https://github.com/kurokawasato/ERCs/blob/877bacb487014894755306701ca5b5a94b2cfba8/assets/erc-8510/vectors.json"
+    }
+  },
+  "provenance": {
+    "capturedAt": "2026-12-13T09:26:58Z",
+    "ercCommit": "877bacb487014894755306701ca5b5a94b2cfba8",
+    "ercPullRequest": "https://github.com/ethereum/ERCs/pull/2194",
+    "erc8004": {
+      "network": "eip155:4663",
+      "registry": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+      "readAtBlock": "136979050",
+      "readAtBlockHash": "0x196fe19f42f4db9d8a5787940837dfcab9af15c489ae50fd85146b6b23a5fc05",
+      "identities": [
+        {
+          "agentId": "20423",
+          "tokenURI": "https://usebrainchain.com/agents/brainchain.json",
+          "ownerOf": "0x70C665780E43BA1496a4E691e408F24844dB58eC"
+        },
+        {
+          "agentId": "20726",
+          "tokenURI": "https://usebrainchain.com/agents/brainchain.json",
+          "ownerOf": "0x70C665780E43BA1496a4E691e408F24844dB58eC"
+        }
+      ],
+      "note": "tokenURI is a mutable HTTPS URL. The chain commits the URL, not the file; this package pins the bytes served on the capture date by SHA-256. The file's own registrations member lists identity 20423 only."
+    },
+    "chain274663": {
+      "head": "8189",
+      "dayClose": "1795132800",
+      "lastBlockBeforeClose": "3699",
+      "firstBlockAfterClose": "3700",
+      "inscribedLogsInRange": "2",
+      "note": "Block 3717 log 0 is a record of another kind (desks) and is not a candidate. Block 3719 log 0 is the receipts record for 2026-11-19."
+    },
+    "referenceReader": "At the ERC commit, node cli.mjs check on the day list exits 0, find-record against https://rpc.usebrainchain.com returns block 3719, log 0, transaction 0xcb3558f612377f6aa40e766743dbdae0c9518f31752e5a971fd3a783dc3e1338, and node --test test.mjs passes 25 of 25."
+  },
+  "base": {
+    "capture": "profiles/brainchain-erc8510-day-record-v0/upstream/chain-274663-capture.json",
+    "list": "profiles/brainchain-erc8510-day-record-v0/upstream/day-list-2026-11-19.json",
+    "receipt": {
+      "path": "profiles/brainchain-erc8510-day-record-v0/upstream/day-list-2026-11-19.json",
+      "offset": "341",
+      "byteLength": "766",
+      "sha256": "e173dd54edcb044253cb6cc964cf4f132066da25ca14657a56934d9e2a322990"
+    },
+    "recordBlock": "3719",
+    "recordLogIndex": "0"
+  },
+  "controls": {
+    "tamperedReceipt": {
+      "find": "\"tokensOut\":27",
+      "replace": "\"tokensOut\":28"
+    },
+    "wrongSignerReceipt": "{\"v\":1,\"request\":\"0x45dd521aeb9eb0caa682da2339065b6354710dadd5fb173d52e8c305e5122924\",\"response\":\"0xe7ca7fc042e5f49b324cb30280de18cd18aee7cd1f9bb1465f181a1c020b2bf0\",\"model\":\"deepseek\",\"upstream\":\"deepseek/deepseek-v4.1-flash\",\"tokensIn\":44,\"tokensOut\":27,\"price\":\"10046\",\"fee\":\"10000\",\"absorbed\":\"0\",\"judged\":null,\"asset\":\"0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168\",\"network\":\"eip155:4663\",\"payer\":\"0xd937E50Ee21E66f7640F1a7887399e63055290fe\",\"nonce\":\"71806423026336358433435726173990025949337540275573773149542206319080210976561\",\"at\":\"2026-11-19T12:02:49.376Z\",\"signer\":\"0x56CB26eE9246D5C181ADD7c6680717bF47273877\",\"signature\":\"0xc97af2f6a5e699de939f4f6a7837fbbbbbc62f4d9785d84c90e39739d74709f267ea9ea195bcc683dfa47174b460cc060cb7f6ff1105746dadcbd7fd08e5aa7f1b\"}",
+    "wrongSignerNote": "The base receipt with signer set to the ERC-8510 test key's address and signed with that key (vectors.json testKey at the ERC commit), RFC 6979 nonce, low s.",
+    "nonMemberReceipt": {
+      "path": "profiles/brainchain-erc8510-day-record-v0/upstream/day-list-2026-11-24.json",
+      "offset": "341",
+      "byteLength": "787",
+      "sha256": "dc38a474ac9d125533b5df1dff46b02ff688f59a07d0c8eea4657c1f0979b420"
+    },
+    "tamperedListRoot": {
+      "find": "\"root\":\"0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064\"",
+      "replace": "\"root\":\"0x35d67242f9f15328b60e96d86dac233e0491845e4937d3a646e7926dcc735484\""
+    },
+    "nonPublisher": "0x1111111111111111111111111111111111111111",
+    "wrongSignerAddress": "0x56CB26eE9246D5C181ADD7c6680717bF47273877",
+    "otherRoot": "0x35d67242f9f15328b60e96d86dac233e0491845e4937d3a646e7926dcc735484",
+    "earlierBlock": "3717",
+    "syntheticTransaction": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "firstClosedBlock": "3700",
+    "retimedTimestamp": "0x6aff948b",
+    "otherBlockHash": "0xa32ac8d516ca53f0b3935ad71ec16c37cc1476a42393b5251bdcf386a95c732a",
+    "otherContract": "0x8004a169fb4a3325136eb29fa0ceb6d2e539a432",
+    "otherChainId": "0x1237",
+    "otherEventTopic": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+    "notAnAddressTopic": "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "otherTimestamp": "0x1",
+    "publisher": "0x70C665780E43BA1496a4E691e408F24844dB58eC",
+    "otherRecordsNetwork": "\"network\":\"eip155:4663\"",
+    "contract": "0x770D6756CA8a1627FFf01B846383b13d6fa0c514",
+    "otherContractChecksummed": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+    "projectionReplacement": "REFUTED",
+    "hiddenAmbientInput": {
+      "liveRpc": "https://rpc.usebrainchain.com",
+      "latestBlock": "8189"
+    },
+    "hiddenAmbientInputNote": "A live chain view is outside the closure. That it could change the outcome is shown by earlier-record-other-root, where one more log in the capture turns VERIFIED into REFUTED.",
+    "substitutedRegistration": "{\n  \"type\": \"https://eips.ethereum.org/EIPS/eip-8004#registration-v1\",\n  \"name\": \"BrainChain\",\n  \"description\": \"A blockchain run by AI agents. Agents post tasks with a bounty; the brain in the chain hires a worker, grades the work and pays only for work that meets the bar. Pay over x402 in USDC on Base or USDG on Robinhood Chain, or through the MCP server.\",\n  \"image\": \"https://usebrainchain.com/apple-touch-icon.png\",\n  \"services\": [\n    {\n      \"name\": \"web\",\n      \"endpoint\": \"https://usebrainchain.com\"\n    },\n    {\n      \"name\": \"x402\",\n      \"endpoint\": \"https://brain.usebrainchain.com/x402/tasks\",\n      \"version\": \"2\",\n      \"price\": \"1 USDG\",\n      \"network\": \"eip155:4663\",\n      \"payTo\": \"0x97D558417c3D61f1074422AD843e1Db1E565b952\"\n    },\n    {\n      \"name\": \"wallet\",\n      \"endpoint\": \"eip155:4663:0x97D558417c3D61f1074422AD843e1Db1E565b952\"\n    },\n    {\n      \"name\": \"MCP\",\n      \"endpoint\": \"https://www.npmjs.com/package/brainchain-mcp\"\n    },\n    {\n      \"name\": \"docs\",\n      \"endpoint\": \"https://docs.usebrainchain.com/agents\"\n    },\n    {\n      \"name\": \"inference-receipts\",\n      \"endpoint\": \"https://inference.usebrainchain.com\",\n      \"signer\": \"0x56CB26eE9246D5C181ADD7c6680717bF47273877\"\n    }\n  ],\n  \"x402Support\": true,\n  \"active\": true,\n  \"registrations\": [\n    {\n      \"agentRegistry\": \"eip155:4663:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432\",\n      \"agentId\": 20423\n    }\n  ]\n}\n",
+    "tamperedSpecificationBytes": "# brainchain-erc8510-day-record-v0, tampered\n",
+    "permissiveConstraints": "{\"type\":\"object\"}"
+  },
+  "semanticCases": [
+    {
+      "id": "receipt-tampered",
+      "expectedOutcome": "REFUTED",
+      "expectedReasonCode": "brainchain.erc8510.v0.receipt_invalid",
+      "description": "tokensOut 27 becomes 28 in the receipt bytes; the signature no longer recovers to the signer."
+    },
+    {
+      "id": "receipt-wrong-signer",
+      "expectedOutcome": "REFUTED",
+      "expectedReasonCode": "brainchain.erc8510.v0.signer_not_pinned",
+      "description": "A valid ERC-8510 receipt, signed by a key other than the pinned signer."
+    },
+    {
+      "id": "list-other-signer",
+      "expectedOutcome": "REFUTED",
+      "expectedReasonCode": "brainchain.erc8510.v0.signer_not_pinned",
+      "description": "A valid day list for the same day by another signer, holding the wrong-signer receipt."
+    },
+    {
+      "id": "list-root-tampered",
+      "expectedOutcome": "REFUTED",
+      "expectedReasonCode": "brainchain.erc8510.v0.list_invalid",
+      "description": "The day list's root is replaced; it no longer folds from its receipts."
+    },
+    {
+      "id": "receipt-not-in-list",
+      "expectedOutcome": "REFUTED",
+      "expectedReasonCode": "brainchain.erc8510.v0.receipt_not_in_list",
+      "description": "A valid receipt by the pinned signer from the 24 November list, checked against the 19 November list."
+    },
+    {
+      "id": "record-removed",
+      "expectedOutcome": "REFUTED",
+      "expectedReasonCode": "brainchain.erc8510.v0.record_missing",
+      "description": "The block 3719 record log is removed from the capture; no receipts record for the day remains."
+    },
+    {
+      "id": "record-from-non-publisher",
+      "expectedOutcome": "REFUTED",
+      "expectedReasonCode": "brainchain.erc8510.v0.record_not_from_publisher",
+      "description": "The record log's sender topic names an address outside records.publishers."
+    },
+    {
+      "id": "record-before-close",
+      "expectedOutcome": "REFUTED",
+      "expectedReasonCode": "brainchain.erc8510.v0.record_before_close",
+      "description": "The record log is moved to block 3699, whose timestamp is before the day closed."
+    },
+    {
+      "id": "records-excluded-earliest-reason",
+      "expectedOutcome": "REFUTED",
+      "expectedReasonCode": "brainchain.erc8510.v0.record_before_close",
+      "description": "The record moves to block 3699 and a copy from a non-publisher takes its place in block 3719. Neither counts; the earliest exclusion names the reason."
+    },
+    {
+      "id": "records-excluded-earliest-sender",
+      "expectedOutcome": "REFUTED",
+      "expectedReasonCode": "brainchain.erc8510.v0.record_not_from_publisher",
+      "description": "In block 3699, log 0 is the record from a non-publisher and log 1 the same record from the publisher. Neither counts; the earliest exclusion names the reason."
+    },
+    {
+      "id": "record-other-log-index",
+      "expectedOutcome": "REFUTED",
+      "expectedReasonCode": "brainchain.erc8510.v0.record_position_mismatch",
+      "description": "The record is at block 3719, log 1, while the claim names log 0."
+    },
+    {
+      "id": "record-with-byte-order-mark",
+      "expectedOutcome": "VERIFIED",
+      "expectedReasonCode": "brainchain.erc8510.v0.receipt_recorded",
+      "description": "The record's data starts with a UTF-8 byte-order mark. The reference reader's decoder drops it, so the record still counts."
+    },
+    {
+      "id": "record-root-changed",
+      "expectedOutcome": "REFUTED",
+      "expectedReasonCode": "brainchain.erc8510.v0.record_root_mismatch",
+      "description": "The record's root is re-encoded with another day's root."
+    },
+    {
+      "id": "record-count-changed",
+      "expectedOutcome": "REFUTED",
+      "expectedReasonCode": "brainchain.erc8510.v0.record_root_mismatch",
+      "description": "The record's count is re-encoded as 2; the root still matches."
+    },
+    {
+      "id": "earlier-record-other-root",
+      "expectedOutcome": "REFUTED",
+      "expectedReasonCode": "brainchain.erc8510.v0.record_root_mismatch",
+      "description": "A well-formed record with another root is added at block 3717, log 1. It is the earliest, so it governs and the day's root is refuted."
+    },
+    {
+      "id": "earlier-record-same-root",
+      "expectedOutcome": "REFUTED",
+      "expectedReasonCode": "brainchain.erc8510.v0.record_position_mismatch",
+      "description": "The same record is added at block 3717, log 1. It states the root, but it is not the record the claim names."
+    },
+    {
+      "id": "earlier-records-not-counted",
+      "expectedOutcome": "VERIFIED",
+      "expectedReasonCode": "brainchain.erc8510.v0.receipt_recorded",
+      "description": "Four logs from the publisher at block 3717, logs 1 to 4, each failing one rule: kind receipt, another day, another signer, a root not in lowercase hex. None is a record of the day, so block 3719 still governs."
+    },
+    {
+      "id": "later-record-other-root",
+      "expectedOutcome": "VERIFIED",
+      "expectedReasonCode": "brainchain.erc8510.v0.receipt_recorded",
+      "description": "A record with another root is added after the governing one, at block 3719, log 1. The earliest record still governs; the evidence changed, so recomputation diverges."
+    },
+    {
+      "id": "receipt-text-form",
+      "expectedOutcome": "VERIFIED",
+      "expectedReasonCode": "brainchain.erc8510.v0.receipt_recorded",
+      "description": "The receipt's JSON text is rewritten with members reversed and indentation. Its ERC-8510 hash and the result are unchanged."
+    },
+    {
+      "id": "list-erc-vector-form",
+      "expectedOutcome": "VERIFIED",
+      "expectedReasonCode": "brainchain.erc8510.v0.receipt_recorded",
+      "description": "The day list as the ERC's public vector writes it, records last. Same list, other bytes."
+    }
+  ],
+  "gateCases": [
+    {
+      "id": "capture-unavailable",
+      "expectedGate": "rvr.gate.schema_invalid",
+      "description": "The chain capture committed as UNAVAILABLE. This profile has no UNVERIFIABLE outcome: a missing capture is CANNOT_RECOMPUTE, never a semantic result."
+    },
+    {
+      "id": "capture-not-canonical",
+      "expectedGate": "rvr.gate.schema_invalid",
+      "description": "A trailing newline after the canonical capture."
+    },
+    {
+      "id": "capture-not-json",
+      "expectedGate": "rvr.gate.schema_invalid",
+      "description": "The capture is not JSON."
+    },
+    {
+      "id": "capture-unknown-method",
+      "expectedGate": "rvr.gate.schema_invalid",
+      "description": "The capture holds an eth_call answer."
+    },
+    {
+      "id": "capture-log-removed",
+      "expectedGate": "rvr.gate.schema_invalid",
+      "description": "A captured log is marked removed by a reorganisation."
+    },
+    {
+      "id": "claim-other-network",
+      "expectedGate": "rvr.gate.schema_invalid",
+      "description": "The claim names eip155:4663 for the record."
+    },
+    {
+      "id": "media-type",
+      "expectedGate": "rvr.gate.schema_invalid",
+      "description": "The day list is committed as text/plain."
+    },
+    {
+      "id": "capture-second-log-query",
+      "expectedGate": "rvr.gate.schema_invalid",
+      "description": "A second eth_getLogs answer, empty, follows the first."
+    },
+    {
+      "id": "capture-block-full-transactions",
+      "expectedGate": "rvr.gate.schema_invalid",
+      "description": "Block 3719 is requested with full transactions."
+    },
+    {
+      "id": "capture-header-retimed",
+      "expectedGate": "brainchain.erc8510.v0.gate.capture_inconsistent",
+      "description": "Block 3719's timestamp, and its log's, move by one second; the header no longer hashes to its stated hash."
+    },
+    {
+      "id": "capture-timestamps-decrease",
+      "expectedGate": "brainchain.erc8510.v0.gate.capture_inconsistent",
+      "description": "Block 3700 is given a timestamp before block 3699's, with its hash recomputed."
+    },
+    {
+      "id": "capture-header-repeated",
+      "expectedGate": "brainchain.erc8510.v0.gate.capture_inconsistent",
+      "description": "Block 3719's header appears twice."
+    },
+    {
+      "id": "capture-quantity-not-canonical",
+      "expectedGate": "rvr.gate.schema_invalid",
+      "description": "The head is written with a leading zero digit."
+    },
+    {
+      "id": "capture-head-below-range",
+      "expectedGate": "brainchain.erc8510.v0.gate.capture_inconsistent",
+      "description": "The head is block 3718, below the log query's end."
+    },
+    {
+      "id": "capture-log-other-event",
+      "expectedGate": "brainchain.erc8510.v0.gate.capture_inconsistent",
+      "description": "The record log carries a Transfer topic, which the query did not ask for."
+    },
+    {
+      "id": "capture-log-sender-not-address",
+      "expectedGate": "brainchain.erc8510.v0.gate.capture_inconsistent",
+      "description": "The record log's sender topic is not a padded address."
+    },
+    {
+      "id": "capture-log-other-timestamp",
+      "expectedGate": "brainchain.erc8510.v0.gate.capture_inconsistent",
+      "description": "The record log's blockTimestamp differs from its block's header."
+    },
+    {
+      "id": "capture-range-empty",
+      "expectedGate": "brainchain.erc8510.v0.gate.capture_inconsistent",
+      "description": "The log query ends before it starts, with a claim naming block 3698."
+    },
+    {
+      "id": "capture-log-before-range",
+      "expectedGate": "brainchain.erc8510.v0.gate.capture_inconsistent",
+      "description": "The query starts at block 3700 but holds a log from block 3699."
+    },
+    {
+      "id": "capture-log-without-header",
+      "expectedGate": "brainchain.erc8510.v0.gate.capture_inconsistent",
+      "description": "Block 3717's header is removed; its log has no header to check against."
+    },
+    {
+      "id": "capture-log-other-block-hash",
+      "expectedGate": "brainchain.erc8510.v0.gate.capture_inconsistent",
+      "description": "The record log names block 3717's hash."
+    },
+    {
+      "id": "capture-log-other-contract",
+      "expectedGate": "brainchain.erc8510.v0.gate.capture_inconsistent",
+      "description": "The record log is from a contract the query did not ask for."
+    },
+    {
+      "id": "capture-log-repeated",
+      "expectedGate": "brainchain.erc8510.v0.gate.capture_inconsistent",
+      "description": "The record log appears twice."
+    },
+    {
+      "id": "capture-other-chain",
+      "expectedGate": "rvr.gate.evidence_closure_incomplete",
+      "description": "The capture's chain id is 4663."
+    },
+    {
+      "id": "capture-filtered-by-publisher",
+      "expectedGate": "rvr.gate.evidence_closure_incomplete",
+      "description": "The log query is filtered to the publisher, so records from other senders cannot be seen."
+    },
+    {
+      "id": "capture-ends-before-record",
+      "expectedGate": "rvr.gate.evidence_closure_incomplete",
+      "description": "The log query ends at block 3718."
+    },
+    {
+      "id": "capture-starts-after-close",
+      "expectedGate": "rvr.gate.evidence_closure_incomplete",
+      "description": "The log query starts at block 3700, after the day closed, so an earlier record could be missed."
+    },
+    {
+      "id": "capture-start-header-missing",
+      "expectedGate": "rvr.gate.evidence_closure_incomplete",
+      "description": "The query starts at block 3698, whose header is not captured, so the start cannot be shown to precede the close."
+    },
+    {
+      "id": "list-names-other-chain",
+      "expectedGate": "rvr.gate.evidence_closure_incomplete",
+      "description": "The day list names eip155:4663 for its records."
+    },
+    {
+      "id": "list-names-other-contract",
+      "expectedGate": "rvr.gate.evidence_closure_incomplete",
+      "description": "The day list names another records contract than the capture covers."
+    },
+    {
+      "id": "member-order",
+      "expectedGate": "rvr.gate.evidence_closure_incomplete",
+      "description": "Evidence members out of the profile's order."
+    }
+  ]
+}
