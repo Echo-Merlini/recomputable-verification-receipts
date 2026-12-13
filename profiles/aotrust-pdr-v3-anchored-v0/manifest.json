@@ -13,7 +13,7 @@
     },
     {
       "path": "profiles/aotrust-pdr-v3-anchored-v0/adapter.py",
-      "sha256": "0331578a804b45c8f062294f40aaaf523d535720261e588cc5999ad68a3bf738"
+      "sha256": "e203e2ce60b0c0d00ad1fad03718e772ff4cd5cb5fb118ade1da15e4e0f4c62c"
     },
     {
       "path": "profiles/aotrust-pdr-v3-anchored-v0/expected.json",
@@ -29,7 +29,7 @@
     },
     {
       "path": "profiles/aotrust-pdr-v3-anchored-v0/test_profile.py",
-      "sha256": "295dc0fd496c626f0ecf1ad6c5b0594731083dc0c9c6b2674b8de9cea028db02"
+      "sha256": "a7c9ef8c871b46afbda8ac82d2995cb2f99c2b5aa5d85f224b1de44a6b9d9c1d"
     },
     {
       "path": "profiles/aotrust-pdr-v3-anchored-v0/upstream/jwks.json",
@@ -53,5 +53,5 @@
     }
   ],
   "packageDigestRule": "sha256-utf8-sorted-path-tab-file-sha256-lf-rows-manifest-excluded",
-  "packageDigest": "94a340c2d0ded33d23c50d489a18650367090aba6cbbd50681b035d863a0f9e8"
+  "packageDigest": "7cae2b136864e8b43c90c40a2b2a44d82455d9c4ad519ddd9755e9595f51b507"
 }

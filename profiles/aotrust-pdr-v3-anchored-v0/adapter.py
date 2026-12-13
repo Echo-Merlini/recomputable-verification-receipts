@@ -988,7 +988,7 @@ def verify_source_metadata(vectors: dict[str, Any], pinned: dict[str, bytes]) ->
     for name, (path, digest, length, identifier) in expected.items():
         metadata = vectors["upstream"][name]
         if (
-            metadata.get("path") != str(path.relative_to(ROOT))
+            metadata.get("path") != path.relative_to(ROOT).as_posix()
             or metadata.get("sha256") != digest
             or metadata.get("byteLength") != str(length)
         ):

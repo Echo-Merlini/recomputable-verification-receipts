@@ -151,3 +151,21 @@ jobs:
 
       - name: Run focused external-profile test
         run: python profiles/aotrust-pdr-v3-anchored-v0/test_profile.py
+
+  aotrust-pdr-anchored-profile-windows:
+    name: External profile — AOTrust PDR v3 anchored receipt (Windows)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      - name: Run exact external-profile gate
+        run: python profiles/aotrust-pdr-v3-anchored-v0/adapter.py --check
+
+      - name: Run focused external-profile test
+        run: python profiles/aotrust-pdr-v3-anchored-v0/test_profile.py

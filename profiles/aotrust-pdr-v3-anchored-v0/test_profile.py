@@ -64,6 +64,13 @@ class AoTrustPdrAnchoredProfileTests(unittest.TestCase):
         for section in ("CANNOT_RECOMPUTE", "NORMATIVE_DEPENDENCY_CANNOT_RECOMPUTE", "DEPENDENCY_IDENTITY_MISMATCH"):
             self.assertFalse(self.report["cases"][section]["evaluationPerformed"])
 
+    def test_upstream_paths_are_posix(self) -> None:
+        profile_dir = Path(__file__).resolve().parent
+        vectors = json.loads((profile_dir / "vectors.json").read_text(encoding="utf-8"))
+        for name, meta in vectors["upstream"].items():
+            self.assertNotIn("\\", meta["path"], f"{name}: path must use '/' separators")
+            self.assertFalse(meta["path"].startswith("/"), f"{name}: path must be relative")
+
 
 if __name__ == "__main__":
     unittest.main()
