@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rvr.dev/profiles/aotrust-pdr-v3-anchored-v0/rvr.schema.json",
+  "title": "RVR AOTrust PDR v3 anchored contracts v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["claimDigest", "evidenceSetDigest", "verificationProfileDigest", "outcome", "reasonCode", "resultDigest"],
+  "properties": {
+    "claimDigest": { "$ref": "#/$defs/digest" },
+    "evidenceSetDigest": { "$ref": "#/$defs/digest" },
+    "verificationProfileDigest": { "$ref": "#/$defs/digest" },
+    "outcome": { "$ref": "#/$defs/outcome" },
+    "reasonCode": { "$ref": "#/$defs/verificationReasonCode" },
+    "resultDigest": { "$ref": "#/$defs/digest" }
+  },
+  "$defs": {
+    "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "identifier": { "type": "string", "pattern": "^[a-z][a-z0-9._-]*$" },
+    "decimalLength": { "type": "string", "pattern": "^(0|[1-9][0-9]*)$" },
+    "outcome": { "enum": ["VERIFIED", "REFUTED", "UNVERIFIABLE"] },
+    "verificationReasonCode": {
+      "enum": [
+        "aotrust.pdr.v0.receipt_verified",
+        "aotrust.pdr.v0.signature_invalid",
+        "aotrust.pdr.v0.leaf_mismatch",
+        "aotrust.pdr.v0.inclusion_mismatch",
+        "aotrust.pdr.v0.anchor_root_mismatch",
+        "aotrust.pdr.v0.required_evidence_unavailable"
+      ]
+    },
+    "checkResult": { "enum": ["VALID", "INVALID", "MATCH", "MISMATCH", "NOT_PERFORMED"] },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "proposition", "receiptMember", "pathMember", "anchorMember", "anchorRoot"],
+      "properties": {
+        "schema": { "const": "rvr.claim.aotrust-pdr-anchored.v0" },
+        "proposition": { "const": "aotrust.pdr.v3.receipt_in_anchor_log" },
+        "receiptMember": { "const": "pdr-receipt" },
+        "pathMember": { "const": "merkle-path" },
+        "anchorMember": { "const": "anchor-record" },
+        "anchorRoot": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "presentEvidenceMember": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "mediaType", "byteLength", "digest"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "status": { "const": "PRESENT" },
+        "mediaType": { "type": "string" },
+        "byteLength": { "$ref": "#/$defs/decimalLength" },
+        "digest": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "unavailableEvidenceMember": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "reasonCode"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "status": { "const": "UNAVAILABLE" },
+        "reasonCode": { "const": "aotrust.pdr.v0.required_evidence_unavailable" }
+      }
+    },
+    "evidenceSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "members"],
+      "properties": {
+        "schema": { "const": "rvr.evidence-set.v0" },
+        "members": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "oneOf": [
+              { "$ref": "#/$defs/presentEvidenceMember" },
+              { "$ref": "#/$defs/unavailableEvidenceMember" }
+            ]
+          }
+        }
+      }
+    },
+    "nullableDigest": {
+      "oneOf": [{ "$ref": "#/$defs/digest" }, { "type": "null" }]
+    },
+    "nullableDecimal": {
+      "oneOf": [{ "$ref": "#/$defs/decimalLength" }, { "type": "null" }]
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "procedure",
+        "receiptDigest",
+        "leafDigest",
+        "computedRoot",
+        "declaredAnchorRoot",
+        "anchorSeq",
+        "anchorSize",
+        "anchorIndex",
+        "signatureCheck",
+        "leafCheck",
+        "inclusionCheck",
+        "anchorCheck"
+      ],
+      "properties": {
+        "procedure": { "const": "AOTRUST_PDR_ANCHOR_V3" },
+        "receiptDigest": { "$ref": "#/$defs/nullableDigest" },
+        "leafDigest": { "$ref": "#/$defs/nullableDigest" },
+        "computedRoot": { "$ref": "#/$defs/nullableDigest" },
+        "declaredAnchorRoot": { "$ref": "#/$defs/digest" },
+        "anchorSeq": { "$ref": "#/$defs/nullableDecimal" },
+        "anchorSize": { "$ref": "#/$defs/nullableDecimal" },
+        "anchorIndex": { "$ref": "#/$defs/nullableDecimal" },
+        "signatureCheck": { "$ref": "#/$defs/checkResult" },
+        "leafCheck": { "$ref": "#/$defs/checkResult" },
+        "inclusionCheck": { "$ref": "#/$defs/checkResult" },
+        "anchorCheck": { "$ref": "#/$defs/checkResult" }
+      }
+    },
+    "canonicalResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "proposition", "outcome", "reasonCode", "evaluation"],
+      "properties": {
+        "schema": { "const": "rvr.canonical-result.aotrust-pdr-anchored.v0" },
+        "proposition": { "const": "aotrust.pdr.v3.receipt_in_anchor_log" },
+        "outcome": { "$ref": "#/$defs/outcome" },
+        "reasonCode": { "$ref": "#/$defs/verificationReasonCode" },
+        "evaluation": { "$ref": "#/$defs/evaluation" }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"keys": [{"kty": "OKP", "crv": "Ed25519", "use": "sig", "alg": "EdDSA", "kid": "1IO8CqvLqS030_sA040Gn0okbAOX4OTK4QHC3mfl6fM", "x": "SQ9R8juZPqyv9U_Jd9mnaJq31K6RUE3Gy96tstvx9GI", "x-aotrust-role": "notary-signing", "x-aotrust-subject": "notary-node.near"}]}

@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rvr.dev/profiles/aotrust-pdr-v3-anchored-v0/profile.schema.json",
+  "title": "RVR AOTrust PDR v3 anchored profile constraints v0",
+  "type": "object",
+  "required": [
+    "schema",
+    "profileId",
+    "profileSchemaContract",
+    "dependencyResolution",
+    "verificationSpecification",
+    "conformanceVectorSet",
+    "canonicalByteContract",
+    "schemaContracts",
+    "evidenceSetContract",
+    "canonicalResultContract",
+    "resultHashRules",
+    "reasonCodeNamespace",
+    "externalContextPolicy"
+  ],
+  "properties": {
+    "schema": { "const": "rvr.verification-profile.v0" },
+    "profileId": { "const": "aotrust-pdr-v3-anchored-v0" },
+    "profileSchemaContract": {
+      "type": "object",
+      "required": ["manifest", "constraints"],
+      "properties": {
+        "manifest": {
+          "type": "object",
+          "properties": {
+            "id": { "const": "verification-profile-manifest-schema" },
+            "path": { "const": "conformance/rvr-v0/verification-profile-manifest.schema.json" },
+            "sha256": { "const": "148afeb484d3866c1caae82e574182c1b748dd461dfaeb1d8095ecf4905690c1" },
+            "requiredForRecomputation": { "const": true }
+          }
+        },
+        "constraints": {
+          "type": "object",
+          "properties": {
+            "id": { "const": "aotrust-pdr-v3-anchored-profile-schema" },
+            "path": { "const": "profiles/aotrust-pdr-v3-anchored-v0/profile.schema.json" },
+            "requiredForRecomputation": { "const": true }
+          }
+        }
+      }
+    },
+    "dependencyResolution": {
+      "type": "object",
+      "properties": {
+        "base": { "const": "SUPPLIED_PROFILE_PACKAGE_ROOT" },
+        "pathFormat": { "const": "relative-posix-no-empty-dot-dotdot-or-colon-segments" },
+        "locatorRole": { "const": "NORMATIVE_PACKAGE_RELATIVE_PATH" },
+        "verificationOrder": { "const": "resolve-read-sha256-match-use" }
+      }
+    },
+    "verificationSpecification": {
+      "type": "object",
+      "properties": {
+        "id": { "const": "aotrust-pdr-v3-anchored-verification-specification" },
+        "path": { "const": "profiles/aotrust-pdr-v3-anchored-v0/SPEC.md" },
+        "requiredForRecomputation": { "const": true }
+      }
+    },
+    "conformanceVectorSet": {
+      "type": "object",
+      "properties": {
+        "id": { "const": "aotrust-pdr-v3-anchored-v0-vectors" },
+        "members": { "type": "array", "minItems": 5, "maxItems": 5 },
+        "digestRule": { "const": "sha256-utf8-sorted-path-tab-file-sha256-lf-rows" }
+      }
+    },
+    "canonicalByteContract": {
+      "type": "object",
+      "properties": {
+        "id": { "const": "rvr-canonical-json-v0" },
+        "numbers": { "const": "forbidden" }
+      }
+    },
+    "schemaContracts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "const": "aotrust-pdr-rvr-schema" },
+          "path": { "const": "profiles/aotrust-pdr-v3-anchored-v0/rvr.schema.json" },
+          "requiredForRecomputation": { "const": true }
+        }
+      }
+    },
+    "evidenceSetContract": {
+      "type": "object",
+      "properties": {
+        "schemaPath": { "const": "profiles/aotrust-pdr-v3-anchored-v0/rvr.schema.json" },
+        "schemaPointer": { "const": "#/$defs/evidenceSet" },
+        "digestRule": { "const": "sha256-utf8-rvr-canonical-json-v0-normalized-member-order" }
+      }
+    },
+    "canonicalResultContract": {
+      "type": "object",
+      "properties": {
+        "schemaPath": { "const": "profiles/aotrust-pdr-v3-anchored-v0/rvr.schema.json" },
+        "schemaPointer": { "const": "#/$defs/canonicalResult" },
+        "outcomeProjection": { "const": "/outcome" },
+        "reasonCodeProjection": { "const": "/reasonCode" }
+      }
+    },
+    "resultHashRules": {
+      "type": "object",
+      "properties": {
+        "algorithm": { "const": "SHA-256" },
+        "input": { "const": "rvr-canonical-json-v0(canonicalResult)" },
+        "encoding": { "const": "UTF-8-exactly-once" },
+        "output": { "const": "lowercase-hex-no-prefix" }
+      }
+    },
+    "reasonCodeNamespace": {
+      "type": "object",
+      "properties": {
+        "verification": {
+          "const": [
+            "aotrust.pdr.v0.receipt_verified",
+            "aotrust.pdr.v0.signature_invalid",
+            "aotrust.pdr.v0.leaf_mismatch",
+            "aotrust.pdr.v0.inclusion_mismatch",
+            "aotrust.pdr.v0.anchor_root_mismatch",
+            "aotrust.pdr.v0.required_evidence_unavailable"
+          ]
+        },
+        "recomputation": {
+          "const": [
+            "rvr.recompute.identical",
+            "rvr.recompute.canonical_result_diverged",
+            "rvr.recompute.normative_dependency_unavailable",
+            "rvr.recompute.normative_dependency_identity_mismatch",
+            "rvr.recompute.committed_evidence_unavailable"
+          ]
+        },
+        "gateRejections": {
+          "const": [
+            "rvr.gate.schema_invalid",
+            "rvr.gate.identity_mismatch",
+            "rvr.gate.result_projection_mismatch",
+            "rvr.gate.evidence_closure_incomplete"
+          ]
+        }
+      }
+    },
+    "externalContextPolicy": {
+      "type": "object",
+      "properties": {
+        "mode": { "const": "FORBIDDEN_UNLESS_COMMITTED" },
+        "ambientInputs": { "const": "FORBIDDEN" },
+        "immutableCommitments": { "const": [] }
+      }
+    }
+  }
+}
