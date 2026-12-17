@@ -1,0 +1,969 @@
+{
+  "schema": "brainchain.erc8510.day-record.expected-results.v0",
+  "license": "CC0-1.0",
+  "cases": {
+    "BOOTSTRAP_SCHEMA_BYTES_REJECTED": {
+      "constraintsApplied": false,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.identity_mismatch"
+    },
+    "CANDIDATE_EVIDENCE_MALFORMED": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.schema_invalid"
+    },
+    "CANNOT_RECOMPUTE_PRECEDES_GATES": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "reasonCode": "rvr.recompute.committed_evidence_unavailable",
+      "recomputationStatus": "CANNOT_RECOMPUTE"
+    },
+    "CANONICAL_RESULT_SCHEMA_PIN_REJECTED": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.identity_mismatch"
+    },
+    "CLAIM_ONLY_CHANGE_DIVERGES": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": null,
+        "dayClose": null,
+        "listCheck": "NOT_PERFORMED",
+        "listCount": null,
+        "listRoot": null,
+        "membershipCheck": "NOT_PERFORMED",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "INVALID",
+        "receiptHash": null,
+        "receiptIndex": null,
+        "receiptSigner": null,
+        "record": null,
+        "recordCheck": "NOT_PERFORMED",
+        "signerCheck": "NOT_PERFORMED"
+      },
+      "evaluationPerformed": true,
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": true,
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "brainchain.erc8510.v0.receipt_invalid"
+    },
+    "CONTRADICTORY_RESULT_REJECTED": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.schema_invalid"
+    },
+    "DAY_LIST_UNAVAILABLE_CANNOT_RECOMPUTE": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "reasonCode": "rvr.recompute.committed_evidence_unavailable",
+      "recomputationStatus": "CANNOT_RECOMPUTE"
+    },
+    "DEPENDENCY_PATH_OUTSIDE_ROOT": {
+      "constraintsApplied": false,
+      "evaluationPerformed": false,
+      "reasonCode": "rvr.recompute.normative_dependency_unavailable",
+      "recomputationStatus": "CANNOT_RECOMPUTE"
+    },
+    "DUPLICATE_DEPENDENCY_ID_REJECTED": {
+      "constraintsApplied": false,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.identity_mismatch"
+    },
+    "EVIDENCE_SET_SCHEMA_PIN_REJECTED": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.identity_mismatch"
+    },
+    "FOREIGN_PROFILE_REJECTED": {
+      "constraintsApplied": false,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.identity_mismatch"
+    },
+    "FORGED_STORED_RESULT_DIVERGES": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": "2026-11-19",
+        "dayClose": "1795132800",
+        "listCheck": "VALID",
+        "listCount": "1",
+        "listRoot": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "membershipCheck": "MATCH",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "receiptIndex": "0",
+        "receiptSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "record": {
+          "block": "3719",
+          "blockTimestamp": "1795134602",
+          "count": "1",
+          "logIndex": "0",
+          "publisher": "0x70C665780E43BA1496a4E691e408F24844dB58eC",
+          "root": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+          "transaction": "0xcb3558f612377f6aa40e766743dbdae0c9518f31752e5a971fd3a783dc3e1338"
+        },
+        "recordCheck": "MATCH",
+        "signerCheck": "MATCH"
+      },
+      "evaluationPerformed": true,
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "verificationOutcome": "VERIFIED",
+      "verificationReasonCode": "brainchain.erc8510.v0.receipt_recorded"
+    },
+    "HIDDEN_STATE_NEGATIVE_CONTROL": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.evidence_closure_incomplete"
+    },
+    "NON_REQUIRED_DEPENDENCY_CONTROL": {
+      "resultUnchanged": true,
+      "substitutedStatus": "REPRODUCED",
+      "withheldStatus": "REPRODUCED"
+    },
+    "NORMATIVE_DEPENDENCIES_REQUIRED": {
+      "brainchain-erc8004-registration": "rvr.gate.schema_invalid",
+      "brainchain-erc8510-day-record-v0-profile-schema": "rvr.gate.schema_invalid",
+      "brainchain-erc8510-day-record-v0-verification-specification": "rvr.gate.schema_invalid",
+      "rvr-schema": "rvr.gate.schema_invalid",
+      "verification-profile-manifest-schema": "rvr.gate.schema_invalid"
+    },
+    "NORMATIVE_DEPENDENCY_CANNOT_RECOMPUTE": {
+      "constraintsApplied": false,
+      "evaluationPerformed": false,
+      "reasonCode": "rvr.recompute.normative_dependency_unavailable",
+      "recomputationStatus": "CANNOT_RECOMPUTE"
+    },
+    "NO_RPC_ANSWER_CANNOT_RECOMPUTE": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "reasonCode": "rvr.recompute.committed_evidence_unavailable",
+      "recomputationStatus": "CANNOT_RECOMPUTE"
+    },
+    "PAYLOAD_DIGEST_MISMATCH": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.identity_mismatch"
+    },
+    "PAYLOAD_LENGTH_MISMATCH": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.identity_mismatch"
+    },
+    "PINNED_SIGNER_FILE_ABSENT": {
+      "constraintsApplied": false,
+      "evaluationPerformed": false,
+      "reasonCode": "rvr.recompute.normative_dependency_unavailable",
+      "recomputationStatus": "CANNOT_RECOMPUTE"
+    },
+    "PINNED_SIGNER_SUBSTITUTED": {
+      "constraintsApplied": false,
+      "evaluationPerformed": false,
+      "reasonCode": "rvr.recompute.normative_dependency_identity_mismatch",
+      "recomputationStatus": "CANNOT_RECOMPUTE"
+    },
+    "PINNED_SIGNER_UNAVAILABLE": {
+      "constraintsApplied": false,
+      "evaluationPerformed": false,
+      "reasonCode": "rvr.recompute.normative_dependency_unavailable",
+      "recomputationStatus": "CANNOT_RECOMPUTE"
+    },
+    "PROFILE_CONSTRAINTS_APPLIED": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.schema_invalid"
+    },
+    "PROFILE_ENVELOPE_INVALID": {
+      "constraintsApplied": false,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.schema_invalid"
+    },
+    "PROJECTION_NEGATIVE_CONTROL": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.result_projection_mismatch",
+      "resultDigestPreserved": true
+    },
+    "RECEIPT_OUTCOME_OUTSIDE_PROFILE": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.schema_invalid"
+    },
+    "RECEIPT_SHAPE_PRECEDES_DEPENDENCIES": {
+      "constraintsApplied": false,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.schema_invalid"
+    },
+    "REGISTRATION_SIGNER_NOT_CHECKSUMMED": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.schema_invalid"
+    },
+    "REGISTRATION_TWO_SIGNERS_REJECTED": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.schema_invalid"
+    },
+    "REPRODUCED": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": "2026-11-19",
+        "dayClose": "1795132800",
+        "listCheck": "VALID",
+        "listCount": "1",
+        "listRoot": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "membershipCheck": "MATCH",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "receiptIndex": "0",
+        "receiptSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "record": {
+          "block": "3719",
+          "blockTimestamp": "1795134602",
+          "count": "1",
+          "logIndex": "0",
+          "publisher": "0x70C665780E43BA1496a4E691e408F24844dB58eC",
+          "root": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+          "transaction": "0xcb3558f612377f6aa40e766743dbdae0c9518f31752e5a971fd3a783dc3e1338"
+        },
+        "recordCheck": "MATCH",
+        "signerCheck": "MATCH"
+      },
+      "evaluationPerformed": true,
+      "reasonCode": "rvr.recompute.identical",
+      "recomputationStatus": "REPRODUCED",
+      "verificationOutcome": "VERIFIED",
+      "verificationReasonCode": "brainchain.erc8510.v0.receipt_recorded"
+    },
+    "REQUIRED_DEPENDENCY_IDENTITY_MISMATCH": {
+      "constraintsApplied": false,
+      "evaluationPerformed": false,
+      "reasonCode": "rvr.recompute.normative_dependency_identity_mismatch",
+      "recomputationStatus": "CANNOT_RECOMPUTE"
+    },
+    "STORED_CLAIM_INVALID": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.schema_invalid"
+    },
+    "STORED_CLAIM_MISMATCH": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.identity_mismatch"
+    },
+    "STORED_EVIDENCE_INVALID": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.schema_invalid"
+    },
+    "STORED_EVIDENCE_MISMATCH": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.identity_mismatch"
+    },
+    "STORED_RESULT_MISMATCH": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.identity_mismatch"
+    },
+    "TAMPERED_PROFILE_CONSTRAINTS_PIN": {
+      "constraintsApplied": false,
+      "evaluationPerformed": false,
+      "reasonCode": "rvr.recompute.normative_dependency_identity_mismatch",
+      "recomputationStatus": "CANNOT_RECOMPUTE"
+    },
+    "UNAVAILABLE_CAPTURE_REJECTED": {
+      "constraintsApplied": true,
+      "evaluationPerformed": false,
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.schema_invalid"
+    }
+  },
+  "semanticCases": {
+    "earlier-record-other-root": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": "2026-11-19",
+        "dayClose": "1795132800",
+        "listCheck": "VALID",
+        "listCount": "1",
+        "listRoot": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "membershipCheck": "MATCH",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "receiptIndex": "0",
+        "receiptSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "record": {
+          "block": "3717",
+          "blockTimestamp": "1795133415",
+          "count": "1",
+          "logIndex": "1",
+          "publisher": "0x70C665780E43BA1496a4E691e408F24844dB58eC",
+          "root": "0x35d67242f9f15328b60e96d86dac233e0491845e4937d3a646e7926dcc735484",
+          "transaction": "0x0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "recordCheck": "MISMATCH",
+        "signerCheck": "MATCH"
+      },
+      "evaluationPerformed": true,
+      "ownReceiptStatus": "REPRODUCED",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": false,
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "brainchain.erc8510.v0.record_root_mismatch"
+    },
+    "earlier-record-same-root": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": "2026-11-19",
+        "dayClose": "1795132800",
+        "listCheck": "VALID",
+        "listCount": "1",
+        "listRoot": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "membershipCheck": "MATCH",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "receiptIndex": "0",
+        "receiptSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "record": {
+          "block": "3717",
+          "blockTimestamp": "1795133415",
+          "count": "1",
+          "logIndex": "1",
+          "publisher": "0x70C665780E43BA1496a4E691e408F24844dB58eC",
+          "root": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+          "transaction": "0x0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "recordCheck": "MISMATCH",
+        "signerCheck": "MATCH"
+      },
+      "evaluationPerformed": true,
+      "ownReceiptStatus": "REPRODUCED",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": false,
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "brainchain.erc8510.v0.record_position_mismatch"
+    },
+    "earlier-records-not-counted": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": "2026-11-19",
+        "dayClose": "1795132800",
+        "listCheck": "VALID",
+        "listCount": "1",
+        "listRoot": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "membershipCheck": "MATCH",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "receiptIndex": "0",
+        "receiptSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "record": {
+          "block": "3719",
+          "blockTimestamp": "1795134602",
+          "count": "1",
+          "logIndex": "0",
+          "publisher": "0x70C665780E43BA1496a4E691e408F24844dB58eC",
+          "root": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+          "transaction": "0xcb3558f612377f6aa40e766743dbdae0c9518f31752e5a971fd3a783dc3e1338"
+        },
+        "recordCheck": "MATCH",
+        "signerCheck": "MATCH"
+      },
+      "evaluationPerformed": true,
+      "ownReceiptStatus": "REPRODUCED",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": true,
+      "verificationOutcome": "VERIFIED",
+      "verificationReasonCode": "brainchain.erc8510.v0.receipt_recorded"
+    },
+    "later-record-other-root": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": "2026-11-19",
+        "dayClose": "1795132800",
+        "listCheck": "VALID",
+        "listCount": "1",
+        "listRoot": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "membershipCheck": "MATCH",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "receiptIndex": "0",
+        "receiptSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "record": {
+          "block": "3719",
+          "blockTimestamp": "1795134602",
+          "count": "1",
+          "logIndex": "0",
+          "publisher": "0x70C665780E43BA1496a4E691e408F24844dB58eC",
+          "root": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+          "transaction": "0xcb3558f612377f6aa40e766743dbdae0c9518f31752e5a971fd3a783dc3e1338"
+        },
+        "recordCheck": "MATCH",
+        "signerCheck": "MATCH"
+      },
+      "evaluationPerformed": true,
+      "ownReceiptStatus": "REPRODUCED",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": true,
+      "verificationOutcome": "VERIFIED",
+      "verificationReasonCode": "brainchain.erc8510.v0.receipt_recorded"
+    },
+    "list-erc-vector-form": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": "2026-11-19",
+        "dayClose": "1795132800",
+        "listCheck": "VALID",
+        "listCount": "1",
+        "listRoot": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "membershipCheck": "MATCH",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "receiptIndex": "0",
+        "receiptSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "record": {
+          "block": "3719",
+          "blockTimestamp": "1795134602",
+          "count": "1",
+          "logIndex": "0",
+          "publisher": "0x70C665780E43BA1496a4E691e408F24844dB58eC",
+          "root": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+          "transaction": "0xcb3558f612377f6aa40e766743dbdae0c9518f31752e5a971fd3a783dc3e1338"
+        },
+        "recordCheck": "MATCH",
+        "signerCheck": "MATCH"
+      },
+      "evaluationPerformed": true,
+      "ownReceiptStatus": "REPRODUCED",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": true,
+      "verificationOutcome": "VERIFIED",
+      "verificationReasonCode": "brainchain.erc8510.v0.receipt_recorded"
+    },
+    "list-other-signer": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": null,
+        "dayClose": null,
+        "listCheck": "VALID",
+        "listCount": null,
+        "listRoot": null,
+        "membershipCheck": "NOT_PERFORMED",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "receiptIndex": null,
+        "receiptSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "record": null,
+        "recordCheck": "NOT_PERFORMED",
+        "signerCheck": "MISMATCH"
+      },
+      "evaluationPerformed": true,
+      "ownReceiptStatus": "REPRODUCED",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": false,
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "brainchain.erc8510.v0.signer_not_pinned"
+    },
+    "list-root-tampered": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": null,
+        "dayClose": null,
+        "listCheck": "INVALID",
+        "listCount": null,
+        "listRoot": null,
+        "membershipCheck": "NOT_PERFORMED",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "receiptIndex": null,
+        "receiptSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "record": null,
+        "recordCheck": "NOT_PERFORMED",
+        "signerCheck": "MATCH"
+      },
+      "evaluationPerformed": true,
+      "ownReceiptStatus": "REPRODUCED",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": false,
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "brainchain.erc8510.v0.list_invalid"
+    },
+    "receipt-not-in-list": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": "2026-11-19",
+        "dayClose": "1795132800",
+        "listCheck": "VALID",
+        "listCount": "1",
+        "listRoot": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "membershipCheck": "MISMATCH",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0x35d67242f9f15328b60e96d86dac233e0491845e4937d3a646e7926dcc735484",
+        "receiptIndex": null,
+        "receiptSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "record": null,
+        "recordCheck": "NOT_PERFORMED",
+        "signerCheck": "MATCH"
+      },
+      "evaluationPerformed": true,
+      "ownReceiptStatus": "REPRODUCED",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": false,
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "brainchain.erc8510.v0.receipt_not_in_list"
+    },
+    "receipt-tampered": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": null,
+        "dayClose": null,
+        "listCheck": "NOT_PERFORMED",
+        "listCount": null,
+        "listRoot": null,
+        "membershipCheck": "NOT_PERFORMED",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "INVALID",
+        "receiptHash": null,
+        "receiptIndex": null,
+        "receiptSigner": null,
+        "record": null,
+        "recordCheck": "NOT_PERFORMED",
+        "signerCheck": "NOT_PERFORMED"
+      },
+      "evaluationPerformed": true,
+      "ownReceiptStatus": "REPRODUCED",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": false,
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "brainchain.erc8510.v0.receipt_invalid"
+    },
+    "receipt-text-form": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": "2026-11-19",
+        "dayClose": "1795132800",
+        "listCheck": "VALID",
+        "listCount": "1",
+        "listRoot": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "membershipCheck": "MATCH",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "receiptIndex": "0",
+        "receiptSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "record": {
+          "block": "3719",
+          "blockTimestamp": "1795134602",
+          "count": "1",
+          "logIndex": "0",
+          "publisher": "0x70C665780E43BA1496a4E691e408F24844dB58eC",
+          "root": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+          "transaction": "0xcb3558f612377f6aa40e766743dbdae0c9518f31752e5a971fd3a783dc3e1338"
+        },
+        "recordCheck": "MATCH",
+        "signerCheck": "MATCH"
+      },
+      "evaluationPerformed": true,
+      "ownReceiptStatus": "REPRODUCED",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": true,
+      "verificationOutcome": "VERIFIED",
+      "verificationReasonCode": "brainchain.erc8510.v0.receipt_recorded"
+    },
+    "receipt-wrong-signer": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": null,
+        "dayClose": null,
+        "listCheck": "NOT_PERFORMED",
+        "listCount": null,
+        "listRoot": null,
+        "membershipCheck": "NOT_PERFORMED",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0xef9d4af5802299db083f85947a889fd542476312aa255e3c171af4925373736b",
+        "receiptIndex": null,
+        "receiptSigner": "0x56CB26eE9246D5C181ADD7c6680717bF47273877",
+        "record": null,
+        "recordCheck": "NOT_PERFORMED",
+        "signerCheck": "MISMATCH"
+      },
+      "evaluationPerformed": true,
+      "ownReceiptStatus": "REPRODUCED",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": false,
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "brainchain.erc8510.v0.signer_not_pinned"
+    },
+    "record-before-close": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": "2026-11-19",
+        "dayClose": "1795132800",
+        "listCheck": "VALID",
+        "listCount": "1",
+        "listRoot": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "membershipCheck": "MATCH",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "receiptIndex": "0",
+        "receiptSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "record": null,
+        "recordCheck": "NOT_FOUND",
+        "signerCheck": "MATCH"
+      },
+      "evaluationPerformed": true,
+      "ownReceiptStatus": "REPRODUCED",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": false,
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "brainchain.erc8510.v0.record_before_close"
+    },
+    "record-count-changed": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": "2026-11-19",
+        "dayClose": "1795132800",
+        "listCheck": "VALID",
+        "listCount": "1",
+        "listRoot": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "membershipCheck": "MATCH",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "receiptIndex": "0",
+        "receiptSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "record": {
+          "block": "3719",
+          "blockTimestamp": "1795134602",
+          "count": "2",
+          "logIndex": "0",
+          "publisher": "0x70C665780E43BA1496a4E691e408F24844dB58eC",
+          "root": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+          "transaction": "0xcb3558f612377f6aa40e766743dbdae0c9518f31752e5a971fd3a783dc3e1338"
+        },
+        "recordCheck": "MISMATCH",
+        "signerCheck": "MATCH"
+      },
+      "evaluationPerformed": true,
+      "ownReceiptStatus": "REPRODUCED",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": false,
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "brainchain.erc8510.v0.record_root_mismatch"
+    },
+    "record-from-non-publisher": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": "2026-11-19",
+        "dayClose": "1795132800",
+        "listCheck": "VALID",
+        "listCount": "1",
+        "listRoot": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "membershipCheck": "MATCH",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "receiptIndex": "0",
+        "receiptSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "record": null,
+        "recordCheck": "NOT_FOUND",
+        "signerCheck": "MATCH"
+      },
+      "evaluationPerformed": true,
+      "ownReceiptStatus": "REPRODUCED",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": false,
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "brainchain.erc8510.v0.record_not_from_publisher"
+    },
+    "record-other-log-index": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": "2026-11-19",
+        "dayClose": "1795132800",
+        "listCheck": "VALID",
+        "listCount": "1",
+        "listRoot": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "membershipCheck": "MATCH",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "receiptIndex": "0",
+        "receiptSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "record": {
+          "block": "3719",
+          "blockTimestamp": "1795134602",
+          "count": "1",
+          "logIndex": "1",
+          "publisher": "0x70C665780E43BA1496a4E691e408F24844dB58eC",
+          "root": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+          "transaction": "0xcb3558f612377f6aa40e766743dbdae0c9518f31752e5a971fd3a783dc3e1338"
+        },
+        "recordCheck": "MISMATCH",
+        "signerCheck": "MATCH"
+      },
+      "evaluationPerformed": true,
+      "ownReceiptStatus": "REPRODUCED",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": false,
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "brainchain.erc8510.v0.record_position_mismatch"
+    },
+    "record-removed": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": "2026-11-19",
+        "dayClose": "1795132800",
+        "listCheck": "VALID",
+        "listCount": "1",
+        "listRoot": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "membershipCheck": "MATCH",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "receiptIndex": "0",
+        "receiptSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "record": null,
+        "recordCheck": "NOT_FOUND",
+        "signerCheck": "MATCH"
+      },
+      "evaluationPerformed": true,
+      "ownReceiptStatus": "REPRODUCED",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": false,
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "brainchain.erc8510.v0.record_missing"
+    },
+    "record-root-changed": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": "2026-11-19",
+        "dayClose": "1795132800",
+        "listCheck": "VALID",
+        "listCount": "1",
+        "listRoot": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "membershipCheck": "MATCH",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "receiptIndex": "0",
+        "receiptSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "record": {
+          "block": "3719",
+          "blockTimestamp": "1795134602",
+          "count": "1",
+          "logIndex": "0",
+          "publisher": "0x70C665780E43BA1496a4E691e408F24844dB58eC",
+          "root": "0x35d67242f9f15328b60e96d86dac233e0491845e4937d3a646e7926dcc735484",
+          "transaction": "0xcb3558f612377f6aa40e766743dbdae0c9518f31752e5a971fd3a783dc3e1338"
+        },
+        "recordCheck": "MISMATCH",
+        "signerCheck": "MATCH"
+      },
+      "evaluationPerformed": true,
+      "ownReceiptStatus": "REPRODUCED",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": false,
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "brainchain.erc8510.v0.record_root_mismatch"
+    },
+    "record-with-byte-order-mark": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": "2026-11-19",
+        "dayClose": "1795132800",
+        "listCheck": "VALID",
+        "listCount": "1",
+        "listRoot": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "membershipCheck": "MATCH",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "receiptIndex": "0",
+        "receiptSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "record": {
+          "block": "3719",
+          "blockTimestamp": "1795134602",
+          "count": "1",
+          "logIndex": "0",
+          "publisher": "0x70C665780E43BA1496a4E691e408F24844dB58eC",
+          "root": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+          "transaction": "0xcb3558f612377f6aa40e766743dbdae0c9518f31752e5a971fd3a783dc3e1338"
+        },
+        "recordCheck": "MATCH",
+        "signerCheck": "MATCH"
+      },
+      "evaluationPerformed": true,
+      "ownReceiptStatus": "REPRODUCED",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": true,
+      "verificationOutcome": "VERIFIED",
+      "verificationReasonCode": "brainchain.erc8510.v0.receipt_recorded"
+    },
+    "records-excluded-earliest-reason": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": "2026-11-19",
+        "dayClose": "1795132800",
+        "listCheck": "VALID",
+        "listCount": "1",
+        "listRoot": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "membershipCheck": "MATCH",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "receiptIndex": "0",
+        "receiptSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "record": null,
+        "recordCheck": "NOT_FOUND",
+        "signerCheck": "MATCH"
+      },
+      "evaluationPerformed": true,
+      "ownReceiptStatus": "REPRODUCED",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": false,
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "brainchain.erc8510.v0.record_before_close"
+    },
+    "records-excluded-earliest-sender": {
+      "evaluation": {
+        "chainSemantics": "CAPTURE_BOUND_FINALITY_AND_COMPLETENESS_NOT_ESTABLISHED",
+        "day": "2026-11-19",
+        "dayClose": "1795132800",
+        "listCheck": "VALID",
+        "listCount": "1",
+        "listRoot": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "membershipCheck": "MATCH",
+        "pinnedSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "procedure": "BRAINCHAIN_ERC8510_DAY_RECORD_V0",
+        "proof": [],
+        "receiptCheck": "VALID",
+        "receiptHash": "0xf8529c2cbf9e0160ff1892d1fe9da8e941024bb8d13875ca503ef1f1ceb8d064",
+        "receiptIndex": "0",
+        "receiptSigner": "0x70D882879E1954Ac9A06b693379334Fd131B786D",
+        "record": null,
+        "recordCheck": "NOT_FOUND",
+        "signerCheck": "MATCH"
+      },
+      "evaluationPerformed": true,
+      "ownReceiptStatus": "REPRODUCED",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "resultDigestUnchanged": false,
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "brainchain.erc8510.v0.record_not_from_publisher"
+    }
+  },
+  "counts": {
+    "ercVectors": {
+      "edges": 4,
+      "findRecordLogs": 7,
+      "invalidLines": 2,
+      "invalidReceipts": 28,
+      "proofs": 5,
+      "readerRules": 44,
+      "receipts": 5,
+      "textForms": 3,
+      "trees": 3
+    },
+    "gateCases": 31,
+    "semanticCases": 20
+  }
+}

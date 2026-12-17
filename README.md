@@ -60,14 +60,18 @@ or package identities:
   checks an exact AOTrust PDR receipt using Ed25519 over the NEP-413 envelope,
   a pinned JWKS key, an RFC 9162 inclusion proof, and a committed anchor root.
   Its Linux and Windows gates are exercised by the post-merge workflow;
+- the [executable BrainChain ERC-8510 day record profile](profiles/brainchain-erc8510-day-record-v0/README.md),
+  which checks an inference receipt against its pinned signer, its day list and
+  the day record in a committed capture of BrainChain's logs, without claiming
+  RPC independence, finality or log completeness;
 - the preserved [pre-ERC Magicians proposal source](docs/proposals/RVR_MAGICIANS_PROPOSAL.md),
   retained as discussion history rather than current status.
 
 The repository's executable external-profile set is ERC-8281 committed
 receipt snapshots, Invinoveritas signed-verdict v0 and v1, Judge Protocol
-ERC-8183 rulings, and AOTrust PDR v3 anchored. The ERC-8281 design note and
-the pre-ERC Magicians proposal above are documentation history, not additional
-executable profiles.
+ERC-8183 rulings, AOTrust PDR v3 anchored receipts, and BrainChain ERC-8510
+day records. The ERC-8281 design note and the pre-ERC Magicians proposal
+above are documentation history, not additional executable profiles.
 
 RVR is assigned **ERC-8404** (Standards Track: ERC, status Draft). The formal
 [ERC proposal PR #1980 is merged](https://github.com/ethereum/ERCs/pull/1980),
