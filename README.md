@@ -55,6 +55,11 @@ or package identities:
   which re-derives an evaluator's ruling under its four deterministic checks
   from a chain snapshot frozen at a named block and the deliverable bytes,
   without claiming chain canonicality;
+- the [AOTrust PDR v3 anchored profile](profiles/aotrust-pdr-v3-anchored-v0/README.md),
+  contributed by [GitSerge-crypto](https://github.com/GitSerge-crypto), which
+  checks an exact AOTrust PDR receipt using Ed25519 over the NEP-413 envelope,
+  a pinned JWKS key, an RFC 9162 inclusion proof, and a committed anchor root.
+  Its Linux and Windows gates are exercised by the post-merge workflow;
 - the [executable BrainChain ERC-8510 day record profile](profiles/brainchain-erc8510-day-record-v0/README.md),
   which checks an inference receipt against its pinned signer, its day list and
   the day record in a committed capture of BrainChain's logs, without claiming
@@ -62,10 +67,30 @@ or package identities:
 - the preserved [pre-ERC Magicians proposal source](docs/proposals/RVR_MAGICIANS_PROPOSAL.md),
   retained as discussion history rather than current status.
 
-RVR is now assigned **ERC-8404** (Standards Track: ERC, status Draft). The
-[formal proposal PR is open](https://github.com/ethereum/ERCS/pull/1980), and
-the continuing public discussion is
+The repository's executable external-profile set is ERC-8281 committed
+receipt snapshots, Invinoveritas signed-verdict v0 and v1, Judge Protocol
+ERC-8183 rulings, AOTrust PDR v3 anchored receipts, and BrainChain ERC-8510
+day records. The ERC-8281 design note and the pre-ERC Magicians proposal
+above are documentation history, not additional executable profiles.
+
+RVR is assigned **ERC-8404** (Standards Track: ERC, status Draft). The formal
+[ERC proposal PR #1980 is merged](https://github.com/ethereum/ERCs/pull/1980),
+and the canonical text is now in
+[ethereum/ERCs `ERCS/erc-8404.md`](https://github.com/ethereum/ERCs/blob/master/ERCS/erc-8404.md).
+The continuing public discussion is
 [ERC-8404: Recomputable Verification Receipts](https://ethereum-magicians.org/t/erc-8404-recomputable-verification-receipts/29521).
+
+The AOTrust profile's post-merge RVR workflow passed on merge commit
+`4dff4a7a155dcb812354ff23eb6aff9826892635` in
+[GitHub Actions run 49128425400](https://github.com/pipavlo82/recomputable-verification-receipts/actions/runs/49128425400),
+including Linux and Windows profile gates. This CI result is implementation
+evidence for the profile, not a change to the ERC-8404 normative core.
+
+The profile's scoped claims are limited to the committed receipt checks:
+Ed25519/NEP-413 signature validation, pinned-JWKS identity, RFC 9162 inclusion,
+and consistency with the committed anchor root. It does **not** establish
+consensus finality, global log completeness, historical signing authority, or
+execution authorization.
 
 The ERC-8281 author has confirmed the commitment/inclusion versus semantic
 recomputation boundary described by the overlap audit. That review also records

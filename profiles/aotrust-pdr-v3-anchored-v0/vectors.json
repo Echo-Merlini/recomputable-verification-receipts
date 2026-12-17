@@ -1,0 +1,72 @@
+{
+  "schema": "rvr.aotrust-pdr-anchored.conformance-vectors.v0",
+  "upstream": {
+    "receipt": {
+      "path": "profiles/aotrust-pdr-v3-anchored-v0/upstream/receipt_239b.bin",
+      "byteLength": "239",
+      "sha256": "d0ea3c459691f6a1f2dad54d53c93a2437dd0bcd470f0d68787d85b3c0db4bde"
+    },
+    "snapshot": {
+      "path": "profiles/aotrust-pdr-v3-anchored-v0/upstream/verify_snapshot.json",
+      "byteLength": "1084",
+      "sha256": "0af9f9e5b049a85f4d0dbce9e3a8b3c9662b7da41a8314ce41683111819ea437"
+    },
+    "jwks": {
+      "path": "profiles/aotrust-pdr-v3-anchored-v0/upstream/jwks.json",
+      "byteLength": "257",
+      "sha256": "6ea8a23cfdfaa3d561e322635c960bc0a9b529577402da489dbdcd27afdb8471"
+    }
+  },
+  "pinnedJwk": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "kid": "1IO8CqvLqS030_sA040Gn0okbAOX4OTK4QHC3mfl6fM",
+    "subject": "notary-node.near",
+    "x": "SQ9R8juZPqyv9U_Jd9mnaJq31K6RUE3Gy96tstvx9GI"
+  },
+  "receiptFormat": {
+    "totalByteLength": "239",
+    "payloadByteLength": "175",
+    "signatureByteLength": "64",
+    "nep413Tag": "2147484061",
+    "envelopeByteLength": "183"
+  },
+  "leafRecord": {
+    "byteLength": "145",
+    "kindHex": "10",
+    "pdrDigestOffsetStart": "33",
+    "pdrDigestOffsetEnd": "65",
+    "payloadHashOffsetStart": "73",
+    "payloadHashOffsetEnd": "105",
+    "globalSeqOffsetStart": "137",
+    "globalSeqOffsetEnd": "145",
+    "globalSeq": "285"
+  },
+  "anchorRecord": {
+    "seq": "117",
+    "size": "292",
+    "root": "6cf32e7d4dbe43b530d6564a07df095c39848037b4561a398101865698bfde25",
+    "near_tx": "5WyHWEe7s1pL7qhG9vxGD7fykRN5jeb93HVN2Y6ihLTZ"
+  },
+  "negativeControls": {
+    "receiptSignatureByteOffset": "238",
+    "receiptTruncatedByteLength": "238",
+    "leafDataPdrDigestByteOffset": "64",
+    "leafDataPrevHashByteOffset": "1",
+    "anchorRootReplacement": "0000000000000000000000000000000000000000000000000000000000000000",
+    "anchorSeqReplacement": "118",
+    "projectionReplacement": "REFUTED",
+    "hiddenAmbientInput": {
+      "name": "liveJwksUrl",
+      "value": "https://mutable-key-directory.invalid"
+    }
+  },
+  "semanticFailures": [
+    { "id": "signature-invalid", "expectedReasonCode": "aotrust.pdr.v0.signature_invalid" },
+    { "id": "leaf-digest-mismatch", "expectedReasonCode": "aotrust.pdr.v0.leaf_mismatch" },
+    { "id": "inclusion-mismatch", "expectedReasonCode": "aotrust.pdr.v0.inclusion_mismatch" },
+    { "id": "anchor-root-mismatch", "expectedReasonCode": "aotrust.pdr.v0.anchor_root_mismatch" },
+    { "id": "anchor-seq-mismatch", "expectedReasonCode": "aotrust.pdr.v0.anchor_root_mismatch" },
+    { "id": "receipt-length-invalid", "expectedReasonCode": "aotrust.pdr.v0.signature_invalid" }
+  ]
+}

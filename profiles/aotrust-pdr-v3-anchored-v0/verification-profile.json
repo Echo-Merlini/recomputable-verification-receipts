@@ -1,0 +1,135 @@
+{
+  "schema": "rvr.verification-profile.v0",
+  "profileId": "aotrust-pdr-v3-anchored-v0",
+  "profileSchemaContract": {
+    "manifest": {
+      "id": "verification-profile-manifest-schema",
+      "path": "conformance/rvr-v0/verification-profile-manifest.schema.json",
+      "sha256": "148afeb484d3866c1caae82e574182c1b748dd461dfaeb1d8095ecf4905690c1",
+      "requiredForRecomputation": true
+    },
+    "constraints": {
+      "id": "aotrust-pdr-v3-anchored-profile-schema",
+      "path": "profiles/aotrust-pdr-v3-anchored-v0/profile.schema.json",
+      "sha256": "c66ca929218e83a39bd01dd63aacca5330c5571f23e9cc9242d8c3d0630b5fca",
+      "requiredForRecomputation": true
+    }
+  },
+  "dependencyResolution": {
+    "base": "SUPPLIED_PROFILE_PACKAGE_ROOT",
+    "pathFormat": "relative-posix-no-empty-dot-dotdot-or-colon-segments",
+    "locatorRole": "NORMATIVE_PACKAGE_RELATIVE_PATH",
+    "verificationOrder": "resolve-read-sha256-match-use"
+  },
+  "verificationSpecification": {
+    "id": "aotrust-pdr-v3-anchored-verification-specification",
+    "path": "profiles/aotrust-pdr-v3-anchored-v0/SPEC.md",
+    "sha256": "46267d3140e7b62eaa93349f5883dfaf4ec1099a8edab2f6ba7071176ae225dd",
+    "requiredForRecomputation": true
+  },
+  "conformanceVectorSet": {
+    "id": "aotrust-pdr-v3-anchored-v0-vectors",
+    "members": [
+      {
+        "id": "aotrust-pdr-expected-results",
+        "path": "profiles/aotrust-pdr-v3-anchored-v0/expected.json",
+        "sha256": "c9751e281268bffd903cc06d679135e4f6b3214ed0aa1cd5080054f8c374bbcd",
+        "requiredForRecomputation": false
+      },
+      {
+        "id": "aotrust-pdr-verification-vectors",
+        "path": "profiles/aotrust-pdr-v3-anchored-v0/vectors.json",
+        "sha256": "5c1539d3fbb82567a00fda8fd386bdbc6d8662a0752db8159342add195fb5fdb",
+        "requiredForRecomputation": false
+      },
+      {
+        "id": "aotrust-pdr-upstream-receipt",
+        "path": "profiles/aotrust-pdr-v3-anchored-v0/upstream/receipt_239b.bin",
+        "sha256": "d0ea3c459691f6a1f2dad54d53c93a2437dd0bcd470f0d68787d85b3c0db4bde",
+        "requiredForRecomputation": false
+      },
+      {
+        "id": "aotrust-pdr-upstream-snapshot",
+        "path": "profiles/aotrust-pdr-v3-anchored-v0/upstream/verify_snapshot.json",
+        "sha256": "0af9f9e5b049a85f4d0dbce9e3a8b3c9662b7da41a8314ce41683111819ea437",
+        "requiredForRecomputation": false
+      },
+      {
+        "id": "aotrust-pinned-jwks",
+        "path": "profiles/aotrust-pdr-v3-anchored-v0/upstream/jwks.json",
+        "sha256": "6ea8a23cfdfaa3d561e322635c960bc0a9b529577402da489dbdcd27afdb8471",
+        "requiredForRecomputation": true
+      }
+    ],
+    "digest": "44584d379570aa9025d54402c4ed5657ffa641da26e2fd1d18281a9068b6cced",
+    "digestRule": "sha256-utf8-sorted-path-tab-file-sha256-lf-rows"
+  },
+  "canonicalByteContract": {
+    "id": "rvr-canonical-json-v0",
+    "encoding": "UTF-8",
+    "domain": "null-boolean-unicode-scalar-string-array-object",
+    "objectKeyOrder": "unicode-scalar-value-ascending",
+    "arrayOrder": "preserved-with-duplicates",
+    "unicode": "scalar-values-only-no-normalization",
+    "numbers": "forbidden",
+    "stringEscaping": "rvr-json-string-escaping-v0",
+    "solidus": "literal",
+    "lineSeparators": "U+2028-and-U+2029-literal",
+    "whitespace": "none"
+  },
+  "schemaContracts": [
+    {
+      "id": "aotrust-pdr-rvr-schema",
+      "path": "profiles/aotrust-pdr-v3-anchored-v0/rvr.schema.json",
+      "sha256": "2a5a6d7a579a2e55b766c56212f2c22e8ddc12127593ca5afb8741b1da069510",
+      "requiredForRecomputation": true
+    }
+  ],
+  "evidenceSetContract": {
+    "schemaPath": "profiles/aotrust-pdr-v3-anchored-v0/rvr.schema.json",
+    "schemaSha256": "2a5a6d7a579a2e55b766c56212f2c22e8ddc12127593ca5afb8741b1da069510",
+    "schemaPointer": "#/$defs/evidenceSet",
+    "digestRule": "sha256-utf8-rvr-canonical-json-v0-normalized-member-order"
+  },
+  "canonicalResultContract": {
+    "schemaPath": "profiles/aotrust-pdr-v3-anchored-v0/rvr.schema.json",
+    "schemaSha256": "2a5a6d7a579a2e55b766c56212f2c22e8ddc12127593ca5afb8741b1da069510",
+    "schemaPointer": "#/$defs/canonicalResult",
+    "outcomeProjection": "/outcome",
+    "reasonCodeProjection": "/reasonCode"
+  },
+  "resultHashRules": {
+    "algorithm": "SHA-256",
+    "input": "rvr-canonical-json-v0(canonicalResult)",
+    "encoding": "UTF-8-exactly-once",
+    "output": "lowercase-hex-no-prefix"
+  },
+  "reasonCodeNamespace": {
+    "verification": [
+      "aotrust.pdr.v0.receipt_verified",
+      "aotrust.pdr.v0.signature_invalid",
+      "aotrust.pdr.v0.leaf_mismatch",
+      "aotrust.pdr.v0.inclusion_mismatch",
+      "aotrust.pdr.v0.anchor_root_mismatch",
+      "aotrust.pdr.v0.required_evidence_unavailable"
+    ],
+    "recomputation": [
+      "rvr.recompute.identical",
+      "rvr.recompute.canonical_result_diverged",
+      "rvr.recompute.normative_dependency_unavailable",
+      "rvr.recompute.normative_dependency_identity_mismatch",
+      "rvr.recompute.committed_evidence_unavailable"
+    ],
+    "gateRejections": [
+      "rvr.gate.schema_invalid",
+      "rvr.gate.identity_mismatch",
+      "rvr.gate.result_projection_mismatch",
+      "rvr.gate.evidence_closure_incomplete"
+    ]
+  },
+  "externalContextPolicy": {
+    "mode": "FORBIDDEN_UNLESS_COMMITTED",
+    "ambientInputs": "FORBIDDEN",
+    "immutableCommitments": []
+  }
+}
