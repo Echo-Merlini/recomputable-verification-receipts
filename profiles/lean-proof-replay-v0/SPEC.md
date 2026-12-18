@@ -1,6 +1,6 @@
 # RVR Lean proof replay profile v0
 
-Status: DRAFT skeleton, for review. Not yet a pinned profile: no adapter, schemas,
+Status: DRAFT, for review. Not yet a pinned profile: no adapter, schemas,
 vectors or manifest yet, and no digests. Sections marked TO WRITE are planned,
 not specified.
 
@@ -61,74 +61,187 @@ Boundaries:
 
 ## 4. Claim
 
-TO WRITE. Planned fields:
+The claim is exactly:
 
-- `subject`: repository, full commit, library path within the repository;
-- `targets`: the target module set, as a sorted list or its digest, and the
-  rule that produced it (for example "every source module except those that
-  declare nothing");
-- `toolchain`: Lean release and its commit;
-- `dependencies`: every Lake package with its pinned revision;
-- `builtFrom`: `source`, or `cache` with the archive SHA-256;
-- `proposition`: the identifier in section 2.
+```text
+schema        rvr.claim.lean-proof-replay.v0
+proposition   rvr.lean-proof-replay.v0.kernel_reaccepts_all_targets
+subject       { repository, commit, libraryRoot }
+toolchain     { release, commit }
+dependencies  [ { name, rev } ... ]       sorted by name, unique names
+targets       { rule, modules: [ ... ] }  modules sorted, unique, non-empty
+builtFrom     { mode, archiveSha256 }
+```
+
+- `subject.repository` is the repository's canonical URL; `subject.commit` the
+  full 40-hex commit; `subject.libraryRoot` the directory, relative to the
+  repository root, that holds `lakefile` and `lake-manifest.json` (`.` for the
+  root).
+- `toolchain.release` is the release the library's `lean-toolchain` file names
+  (for example `leanprover/lean4:v4.36.0`); `toolchain.commit` the Lean commit
+  that release reports.
+- `dependencies` lists every package in the library's `lake-manifest.json` at
+  `subject.commit`, with the revision it pins.
+- `targets.rule` names the rule that produced the module list from the source
+  tree (section 12); `targets.modules` is the list itself. The claim is about
+  exactly these modules.
+- `builtFrom.mode` is `SOURCE` (built from `subject.commit` in the run; then
+  `archiveSha256` is `null`) or `CACHE` (the checked files came from an archive
+  whose SHA-256 is `archiveSha256`).
+
+The architecture, the operating system, the C compiler, the machine and the
+person who ran the replay are not in the claim (section 11).
 
 ## 5. Evidence closure
 
-TO WRITE. Planned members:
+The evidence set has exactly these members, sorted by `id`. Every `PRESENT`
+member has media type `application/json; profile=rvr-canonical-json-v0`, and its
+payload MUST be the exact canonical bytes of its object.
+
+| id | Required | Content |
+|---|---|---|
+| `axioms-report` | optional | 5.5 |
+| `build-result` | yes, `PRESENT` | 5.4 |
+| `controls` | yes, `PRESENT` | 5.2 |
+| `dependency-check` | yes, `PRESENT` | 5.3 |
+| `verdict-table` | yes; `PRESENT` or `UNAVAILABLE` | 5.1 |
 
 ### 5.1 Module verdict table (decisive)
 
-One final row per target, exactly. A row: module name, verdict, the replay tool
-that produced it. No times. Verdicts:
+```text
+schema  rvr.lean-proof-replay.verdict-table.v0
+rows    [ { module, verdict, tool, fallbackFrom } ... ]   sorted by module
+```
+
+One final row per target, exactly. No times. `tool` is a tool id the profile
+allows (section 6). Verdicts:
 
 | Verdict | Meaning |
 |---|---|
-| `ACCEPTED` | the kernel re-accepted the module |
+| `ACCEPTED` | the kernel re-accepted every declaration of the module |
 | `REJECTED` | the kernel rejected a declaration of the module |
-| `OVER_BUDGET` | the replay did not finish within the profile's budget |
+| `OVER_BUDGET` | the replay did not finish within its time budget; nothing is concluded |
 | `CRASHED` | the replay tool stopped on a signal; nothing was checked |
 
-A module that one tool could not check and another tool then accepted has one
-final `ACCEPTED` row naming the second tool, linked to the first tool's crash and
-to the second tool's control results (5.2), so coverage stays exact and the
-fallback stays visible.
+`fallbackFrom` is `null`, or `{ tool, verdict }` naming an earlier attempt and
+its verdict when a later attempt produced the final row:
+
+- after `CRASHED`, the final row MUST come from a different tool (the same tool
+  would crash again; lean-sphincs' six parent modules under `leanchecker`, then
+  `leanvm-kernel-replay`);
+- after `OVER_BUDGET`, the final row MAY come from the same tool with a longer
+  budget (lean-sphincs' `Proof.Qrpm.Assembly.CoreMain` on aarch64: over 1,500 s,
+  then accepted in 1,764 s) or from a different tool.
+
+A row with a `fallbackFrom` MUST be `ACCEPTED` or `REJECTED`. Earlier attempts
+therefore stay visible in the decisive evidence, and coverage stays exact. A
+different fallback tool needs positive controls (5.2); a retry with the same tool
+does not, since its controls are the tool's own.
 
 ### 5.2 Controls (decisive)
 
-For every replay tool used: a negative control (a theorem the kernel never
-checked) that must be rejected for the expected reason. Where a fallback tool is
-used, positive controls: modules the first tool accepted, which the fallback must
-also accept.
+```text
+schema  rvr.lean-proof-replay.controls.v0
+tools   [ { tool, negativeControl, positiveControls } ... ]  sorted by tool
+```
 
-### 5.3 Dependency check and build result (decisive)
+- `negativeControl` is `{ fixtureSha256, rejected, expectedReason }`: the
+  fixture is a theorem added without the kernel's check; `rejected` says the
+  tool rejected it; `expectedReason` says it was rejected for that reason (the
+  replay of the unchecked declaration), not for another.
+- `positiveControls` is a list of `{ module, verdict }`, sorted by module: for
+  a tool that produced a final row after another tool's `CRASHED`, modules the
+  first tool accepted, replayed again by this tool. Empty otherwise.
 
-Every dependency checkout against its pinned revision; the build command and
-whether it succeeded. A build that failed before replay is `UNVERIFIABLE` only
-when the missing replay evidence is committed as `UNAVAILABLE`.
+Every tool that appears in the verdict table, as `tool` or in `fallbackFrom`,
+MUST have exactly one entry here.
 
-### 5.4 Axioms report (optional)
+### 5.3 Dependency check (decisive)
 
-Keyed by fully qualified theorem name, for a selected theorem list, with the
-axioms each one uses. An absent member means "not collected", never "no axioms".
-The acceptable-axiom policy is separate from the replay verdict.
+```text
+schema    rvr.lean-proof-replay.dependency-check.v0
+packages  [ { name, pinned, checkedOut } ... ]   sorted by name
+```
 
-### 5.5 Provenance (not required for recomputation)
+One entry per claim dependency, with the revision the manifest pins and the
+revision that was checked out when the build ran.
 
-Build and replay logs, times, scheduler job, platform. Full sets are kept outside
-the package and referenced by digest.
+### 5.4 Build result (decisive)
+
+```text
+schema         rvr.lean-proof-replay.build-result.v0
+mode           SOURCE or CACHE
+command        the build command, as run (SOURCE), or null
+succeeded      true or false
+archiveSha256  the SHA-256 of the archive as read (CACHE), or null
+```
+
+### 5.5 Axioms report (optional)
+
+```text
+schema    rvr.lean-proof-replay.axioms-report.v0
+theorems  [ { name, axioms: [ ... ] } ... ]   sorted by name; axioms sorted
+```
+
+Keyed by fully qualified theorem name, for the theorems selected, with the
+axioms each one uses. An absent member means "not collected", never "no axioms";
+an empty `axioms` list means "collected, none". This profile records the report
+in the evidence and does not judge it: the acceptable-axiom policy is separate
+from the replay verdict.
+
+### 5.6 Provenance (not part of the evidence set)
+
+Build and replay logs, times, scheduler jobs, platform details and build trees
+are kept outside the receipt, in a dataset referenced by digest from the
+attestation (section 11). They do not affect the outcome.
 
 ## 6. Admission (gate rejections, not outcomes)
 
-- The negative control was accepted: the checker could not fail.
-- A dependency was not at its pinned revision.
-- The verdict table does not have exactly one final row per target, or names a
-  tool the profile does not allow.
-- Any other closure failure from RVR v0 section 9.
+The Verification Profile lists the allowed replay tools by id and identity:
+
+| Tool id | Identity |
+|---|---|
+| `leanchecker` | the `leanchecker` of the claim's toolchain release |
+| `leanvm-kernel-replay` | leanVM `formal/tools/KernelReplay.lean`, by its SHA-256 |
+
+A run is rejected at the gate, with no outcome, when:
+
+| Gate reason | Condition |
+|---|---|
+| `lean.v0.gate.dependency_off_pin` | `dependency-check` does not list exactly the claim's dependencies, or any `checkedOut` differs from its `pinned` or from the claim's `rev` |
+| `lean.v0.gate.checker_unsound` | any tool's negative control was not `rejected`, or was rejected for another reason |
+| `lean.v0.gate.fallback_control_failed` | a tool that produced a final row after another tool's `CRASHED` has no positive controls, or one that is not `ACCEPTED` |
+| `lean.v0.gate.build_mode_mismatch` | `build-result.mode` differs from the claim's `builtFrom.mode`, or (`CACHE`) its `archiveSha256` differs from the claim's |
+| `lean.v0.gate.table_coverage_mismatch` | the table's modules are not exactly the claim's targets, one row each |
+| `lean.v0.gate.tool_not_allowed` | a row or a control names a tool the profile does not allow, or a tool in the table has no controls entry |
+| `lean.v0.gate.fallback_malformed` | a `fallbackFrom` breaks 5.1 |
+
+plus RVR v0's generic gates for malformed objects, identity failures,
+contradictory projections and closure failures.
 
 ## 7. Deterministic procedure
 
-TO WRITE: derive the outcome from the committed table, controls, dependency check
-and build result, in a fixed order.
+Given the claim, the evidence set and its payloads, in order:
+
+0. Schema and closure gates (RVR v0 section 9): members, media types,
+   canonical bytes, lengths and digests.
+1. `dependency-check`: gate `dependency_off_pin` (section 6).
+2. `controls`: gates `checker_unsound`, then `fallback_control_failed`.
+3. `build-result`: gate `build_mode_mismatch`.
+4. If `build-result.succeeded` is `false`: the table MUST be `UNAVAILABLE`
+   (otherwise gate `rvr.gate.evidence_closure_incomplete`); the outcome is
+   `UNVERIFIABLE / lean.v0.build_failed`.
+5. If `verdict-table` is `UNAVAILABLE` (the build succeeded):
+   `UNVERIFIABLE / lean.v0.replay_evidence_unavailable`.
+6. `verdict-table`: gates `table_coverage_mismatch`, `tool_not_allowed`,
+   `fallback_malformed`.
+7. Any `REJECTED` row: `REFUTED / lean.v0.module_rejected`.
+8. Otherwise any `OVER_BUDGET` or `CRASHED` row:
+   `UNVERIFIABLE / lean.v0.not_checked`.
+9. Otherwise every row is `ACCEPTED`: `VERIFIED / lean.v0.all_accepted`.
+
+The `axioms-report`, when present, is validated (shape, sorted, unique names)
+and its digest recorded in the result; it never changes the outcome.
 
 ## 8. Outcomes, reason codes and canonical result
 
@@ -137,10 +250,30 @@ and build result, in a fixed order.
 | every target `ACCEPTED`, controls as required, dependencies on pin, build succeeded | `VERIFIED` | `lean.v0.all_accepted` |
 | any target `REJECTED` | `REFUTED` | `lean.v0.module_rejected` |
 | a target `OVER_BUDGET` or `CRASHED`, none `REJECTED` | `UNVERIFIABLE` | `lean.v0.not_checked` |
-| build failed before replay, replay evidence committed `UNAVAILABLE` | `UNVERIFIABLE` | `lean.v0.build_failed` |
+| build failed, replay evidence committed `UNAVAILABLE` | `UNVERIFIABLE` | `lean.v0.build_failed` |
+| build succeeded, replay evidence committed `UNAVAILABLE` | `UNVERIFIABLE` | `lean.v0.replay_evidence_unavailable` |
 
-Canonical result: TO WRITE (RVR v0 section 7, plus the counts derived from the
-table).
+The canonical result is:
+
+```text
+schema      rvr.result.lean-proof-replay.v0
+outcome     projected into the receipt
+reasonCode  projected into the receipt
+evaluation  {
+  procedure          lean-proof-replay-v0-procedure
+  targets            number of target modules
+  accepted, rejected, overBudget, crashed   counts from the table
+  viaFallback        rows with a fallbackFrom
+  toolsUsed          sorted tool ids that produced final rows
+  firstRejected      the first REJECTED module in table order, or null
+  axiomsReportSha256 the member's digest, or null when absent
+}
+```
+
+All counts are canonical unsigned decimal strings. Fields the procedure did not
+reach are `null`. A result whose counts contradict its outcome (for example
+`VERIFIED` with a non-zero `rejected`) is malformed (gate
+`rvr.gate.schema_invalid`).
 
 ## 9. Recomputation and agreement between runs
 
