@@ -33,6 +33,22 @@
       "verificationOutcome": "REFUTED",
       "verificationReasonCode": "rvr.lean-proof-replay.v0.module_rejected"
     },
+    "ETHLIB_AARCH64_REPRODUCED": {
+      "claimDigest": "1fa9292aa35d6902d7e8572f9593e4060f56753a625091ee0c337b920ab9f270",
+      "evaluationPerformed": true,
+      "evidenceSetDigest": "684f8568cb1c654c8f3de8ee6c2733a8166ff23b64e99366015ec3f7470855e8",
+      "firstRejected": null,
+      "reasonCode": "rvr.recompute.identical",
+      "recomputationStatus": "REPRODUCED",
+      "resultDigest": "527c7ec3f4166bded0a24ca39bdfddad0eb70bd14109b022fc7df98ecc81b325",
+      "verificationOutcome": "VERIFIED",
+      "verificationReasonCode": "rvr.lean-proof-replay.v0.all_accepted"
+    },
+    "ETHLIB_ARCHITECTURE_PAIR": {
+      "agreement": "REPRODUCED",
+      "sameClaim": true,
+      "sameEvidence": true
+    },
     "ETHLIB_X86_64_REPRODUCED": {
       "claimDigest": "1fa9292aa35d6902d7e8572f9593e4060f56753a625091ee0c337b920ab9f270",
       "evaluationPerformed": true,

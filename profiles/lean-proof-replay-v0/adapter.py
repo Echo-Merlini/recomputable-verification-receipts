@@ -773,6 +773,14 @@ def run_gate(compare: bool = True) -> dict[str, Any]:
         "rowsDiffering": str(sum(1 for a, b in zip(rows_x86, rows_arm) if a != b)),
     }
 
+    # EthLib on the two architectures needed no fallback on either: the evidence is identical, so REPRODUCED.
+    e86, earm = bundles["ETHLIB_X86_64_REPRODUCED"], bundles["ETHLIB_AARCH64_REPRODUCED"]
+    cases["ETHLIB_ARCHITECTURE_PAIR"] = {
+        "agreement": agreement(e86, earm),
+        "sameClaim": e86["receipt"]["claimDigest"] == earm["receipt"]["claimDigest"],
+        "sameEvidence": e86["receipt"]["evidenceSetDigest"] == earm["receipt"]["evidenceSetDigest"],
+    }
+
     # Pavlo's required pair: the x86 lean-sphincs run, and the same run as if leanchecker had not crashed.
     claim, payloads = real["LEAN_SPHINCS_X86_64_REPRODUCED"]
 

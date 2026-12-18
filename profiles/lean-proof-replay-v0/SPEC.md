@@ -299,6 +299,8 @@ another architecture.
 `real-runs/`, built from the runs' logs by `convert_run.py`:
 
 - EthLib `c4474ed4`, x86_64, built from source: 2,329 targets, `VERIFIED`;
+- EthLib `c4474ed4`, aarch64, built from source with a different C compiler:
+  2,329 targets, `VERIFIED`, no fallback on either architecture;
 - lean-sphincs `d06a1ad1` `formal/`, x86_64, built from source: 1,753
   targets, `VERIFIED`; 6 parent modules accepted by `leanvm-kernel-replay` after
   `leanchecker` crashed on them;
@@ -307,9 +309,11 @@ another architecture.
   `Proof.Qrpm.Assembly.CoreMain` accepted by `leanchecker` after an
   `OVER_BUDGET` attempt.
 
-The two lean-sphincs runs have the same claim and the same canonical result;
-their evidence differs in one verdict-table row. They agree at the outcome
-level, not at the REPRODUCED level (section 9). The gate also builds, from the
+The two EthLib runs have the same claim, the same evidence set and the same
+canonical result: the aarch64 run REPRODUCES the x86_64 one. The two lean-sphincs
+runs have the same claim and the same canonical result; their evidence differs in
+one verdict-table row. They agree at the outcome level, not at the REPRODUCED
+level (section 9). The gate also builds, from the
 x86_64 run, the required pair with and without the fallback, and every RVR v0
 section 10 falsification case for this profile; `expected.json` freezes the
 results.

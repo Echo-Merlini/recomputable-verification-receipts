@@ -23,11 +23,11 @@ python profiles/lean-proof-replay-v0/adapter.py --check
 python profiles/lean-proof-replay-v0/test_profile.py
 ```
 
-The vectors are three real runs, converted from their logs by `convert_run.py`:
-EthLib `c4474ed4` (x86_64) and lean-sphincs `d06a1ad1` `formal/` on x86_64 and
-on aarch64, all built from source. The two lean-sphincs runs are the same claim
-on two architectures with two C compilers: same outcome, evidence differing in
-one row.
+The vectors are four real runs, converted from their logs by `convert_run.py`:
+EthLib `c4474ed4` and lean-sphincs `d06a1ad1` `formal/`, each on x86_64 and on
+aarch64 with two C compilers, all built from source. EthLib's aarch64 run
+reproduces its x86_64 run exactly; lean-sphincs' two runs agree on the outcome
+with evidence differing in one row.
 
 The single-module replay tool named `leanvm-kernel-replay` is leanVM's
 `formal/tools/KernelReplay.lean` (Apache License 2.0); this package names it by

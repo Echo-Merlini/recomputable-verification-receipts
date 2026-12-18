@@ -24,7 +24,7 @@
   "verificationSpecification": {
     "id": "lean-proof-replay-v0-verification-specification",
     "path": "profiles/lean-proof-replay-v0/SPEC.md",
-    "sha256": "a0e0d3b006abd4503c025d33b4246edec07dd03e5d6c9b39886646934942348c",
+    "sha256": "8231cfd50b6039380c2256723068916cf203566177a92be381d35ae4a2ebcce7",
     "requiredForRecomputation": true
   },
   "conformanceVectorSet": {
@@ -33,13 +33,43 @@
       {
         "id": "vector-vectors-json",
         "path": "profiles/lean-proof-replay-v0/vectors.json",
-        "sha256": "32502a57e43e3af8ea7a1dbd11ae67a6b2311c121b9587dc7cbd784895bdea4c",
+        "sha256": "8df8ea36a8062af0c37a94d5ba9b827668bcee9279d894c35072d0311e96a255",
         "requiredForRecomputation": false
       },
       {
         "id": "vector-expected-json",
         "path": "profiles/lean-proof-replay-v0/expected.json",
-        "sha256": "5dc696755622e87443ef2ac4ac92a9ee4bdf75c642f0ac0c15ca869315351311",
+        "sha256": "fa308374a0f19a3225529f0a0ca30992ad92e53081ece16decd526baede2dc86",
+        "requiredForRecomputation": false
+      },
+      {
+        "id": "vector-real-runs-ethlib-c4474ed4-aarch64-build-result-json",
+        "path": "profiles/lean-proof-replay-v0/real-runs/ethlib-c4474ed4-aarch64/build-result.json",
+        "sha256": "1aad96524ba23ae6ae2a2a86828eeeaacb5e15497128d3b3abb1f46146d90d65",
+        "requiredForRecomputation": false
+      },
+      {
+        "id": "vector-real-runs-ethlib-c4474ed4-aarch64-claim-json",
+        "path": "profiles/lean-proof-replay-v0/real-runs/ethlib-c4474ed4-aarch64/claim.json",
+        "sha256": "1fa9292aa35d6902d7e8572f9593e4060f56753a625091ee0c337b920ab9f270",
+        "requiredForRecomputation": false
+      },
+      {
+        "id": "vector-real-runs-ethlib-c4474ed4-aarch64-controls-json",
+        "path": "profiles/lean-proof-replay-v0/real-runs/ethlib-c4474ed4-aarch64/controls.json",
+        "sha256": "4d51ed420c804be51cc81ea729a1ed905824456c09e34288d5de1816de3b6a45",
+        "requiredForRecomputation": false
+      },
+      {
+        "id": "vector-real-runs-ethlib-c4474ed4-aarch64-dependency-check-json",
+        "path": "profiles/lean-proof-replay-v0/real-runs/ethlib-c4474ed4-aarch64/dependency-check.json",
+        "sha256": "b8485f0db1c53f8523573dde3d17e16b63fbb40064cdc97eee5911391a4e51de",
+        "requiredForRecomputation": false
+      },
+      {
+        "id": "vector-real-runs-ethlib-c4474ed4-aarch64-verdict-table-json",
+        "path": "profiles/lean-proof-replay-v0/real-runs/ethlib-c4474ed4-aarch64/verdict-table.json",
+        "sha256": "db00c70c063637d4a159920a3bc5be3c961d9ba8e4e3519e8fedc5edaf570098",
         "requiredForRecomputation": false
       },
       {
@@ -133,7 +163,7 @@
         "requiredForRecomputation": false
       }
     ],
-    "digest": "b395f98d6c72f04404bb703613e7efe437be90c0a7cc3aa3fb5734661ac6c830",
+    "digest": "429f28728a2b404c0990562d1191a150aae2333efafb7ccd68b7e7853c027958",
     "digestRule": "sha256-utf8-sorted-path-tab-file-sha256-lf-rows"
   },
   "canonicalByteContract": {

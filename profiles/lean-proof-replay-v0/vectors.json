@@ -3,7 +3,8 @@
   "realRuns": {
     "ETHLIB_X86_64_REPRODUCED": "ethlib-c4474ed4-x86_64",
     "LEAN_SPHINCS_X86_64_REPRODUCED": "lean-sphincs-d06a1ad1-x86_64",
-    "LEAN_SPHINCS_AARCH64_REPRODUCED": "lean-sphincs-d06a1ad1-aarch64"
+    "LEAN_SPHINCS_AARCH64_REPRODUCED": "lean-sphincs-d06a1ad1-aarch64",
+    "ETHLIB_AARCH64_REPRODUCED": "ethlib-c4474ed4-aarch64"
   },
   "mutations": {
     "rejectedModule": "Proof.Qrpm.Assembly.CoreMain",
