@@ -258,6 +258,7 @@ The canonical result is:
 
 ```text
 schema      rvr.result.lean-proof-replay.v0
+proposition rvr.lean-proof-replay.v0.kernel_reaccepts_all_targets
 outcome     projected into the receipt
 reasonCode  projected into the receipt
 evaluation  {

@@ -24,7 +24,7 @@
   "verificationSpecification": {
     "id": "lean-proof-replay-v0-verification-specification",
     "path": "profiles/lean-proof-replay-v0/SPEC.md",
-    "sha256": "e7fddb03dbe49cba1a008697e236a6fd1d1e65d89ab855737f0ed08913c5f3ec",
+    "sha256": "a0e0d3b006abd4503c025d33b4246edec07dd03e5d6c9b39886646934942348c",
     "requiredForRecomputation": true
   },
   "conformanceVectorSet": {

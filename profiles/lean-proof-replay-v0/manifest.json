@@ -13,7 +13,7 @@
     },
     {
       "path": "profiles/lean-proof-replay-v0/SPEC.md",
-      "sha256": "e7fddb03dbe49cba1a008697e236a6fd1d1e65d89ab855737f0ed08913c5f3ec"
+      "sha256": "a0e0d3b006abd4503c025d33b4246edec07dd03e5d6c9b39886646934942348c"
     },
     {
       "path": "profiles/lean-proof-replay-v0/adapter.py",
@@ -105,9 +105,9 @@
     },
     {
       "path": "profiles/lean-proof-replay-v0/verification-profile.json",
-      "sha256": "51f837cac0fa05c7b6acf60fa1abd2ac4aa466983483eba6e95b0cbd3c333afa"
+      "sha256": "f6675f57bcfe17158d739c4970b22c37470585b240c549d3da4bbc840c4fcf6e"
     }
   ],
   "packageDigestRule": "sha256-utf8-sorted-path-tab-file-sha256-lf-rows-manifest-excluded",
-  "packageDigest": "6894577c6d8c2ce9a6993e59787c697e7c6239fd2f848ed535be542bbcbfedcd"
+  "packageDigest": "bc708c4af34a146184f73c35eda11bf6aa564806eef520f42bd1b0ab960a69fa"
 }
