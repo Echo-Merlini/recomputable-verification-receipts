@@ -10,5 +10,27 @@
     "rejectedModule": "Proof.Qrpm.Assembly.CoreMain",
     "crashedModule": "Proof.Certificates.H30"
   },
-  "fullSets": "Logs, build trees and per-run records behind realRuns are kept outside this package; convert_run.py rebuilds the objects in real-runs/ from the logs."
+  "fullSets": "Logs, build trees and per-run records behind realRuns are kept outside this package; convert_run.py rebuilds the objects in real-runs/ from the logs.",
+  "observedFrom": {
+    "ethlib-c4474ed4-x86_64": {
+      "archive": "builds/ethlib-c4474ed4/x86_64/ethlib-c4474ed4-x86_64.tar",
+      "sha256": "3f2fa657535bf9d642aa3aca103052dd11ab212e85a77d71088fa0325e63b670",
+      "dataset": "huggingface.co/datasets/Vertice-Criativo/lean-proof-replays"
+    },
+    "ethlib-c4474ed4-aarch64": {
+      "archive": "builds/ethlib-c4474ed4/aarch64/ethlib-c4474ed4-aarch64.tar",
+      "sha256": "f5ceedd7ad9e8e2cbe421a0575173f1e8c496eeffbd4df6ae8593b8b5e792809",
+      "dataset": "huggingface.co/datasets/Vertice-Criativo/lean-proof-replays"
+    },
+    "lean-sphincs-d06a1ad1-x86_64": {
+      "archive": "builds/lean-sphincs-d06a1ad1/x86_64/lean-sphincs-d06a1ad1-x86_64.tar",
+      "sha256": "9e9bc7fa2cafa65fe0e3fba66996ccf8a8187b66506f50395c2d4be52591fdd3",
+      "dataset": "huggingface.co/datasets/Vertice-Criativo/lean-proof-replays"
+    },
+    "lean-sphincs-d06a1ad1-aarch64": {
+      "archive": "builds/lean-sphincs-d06a1ad1/aarch64/lean-sphincs-d06a1ad1-aarch64.tar",
+      "sha256": "23d1506ac2862bed929ea1f55087b9e2b224f932957721a4bae67428ff9daa87",
+      "dataset": "huggingface.co/datasets/Vertice-Criativo/lean-proof-replays"
+    }
+  }
 }

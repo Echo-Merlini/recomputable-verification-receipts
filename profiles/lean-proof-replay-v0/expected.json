@@ -36,7 +36,7 @@
     "ETHLIB_AARCH64_REPRODUCED": {
       "claimDigest": "1fa9292aa35d6902d7e8572f9593e4060f56753a625091ee0c337b920ab9f270",
       "evaluationPerformed": true,
-      "evidenceSetDigest": "684f8568cb1c654c8f3de8ee6c2733a8166ff23b64e99366015ec3f7470855e8",
+      "evidenceSetDigest": "0361b45b60970821fbcb3d277e0282b30487915e815b7280229acd2c3bfa50bd",
       "firstRejected": null,
       "reasonCode": "rvr.recompute.identical",
       "recomputationStatus": "REPRODUCED",
@@ -52,7 +52,7 @@
     "ETHLIB_X86_64_REPRODUCED": {
       "claimDigest": "1fa9292aa35d6902d7e8572f9593e4060f56753a625091ee0c337b920ab9f270",
       "evaluationPerformed": true,
-      "evidenceSetDigest": "684f8568cb1c654c8f3de8ee6c2733a8166ff23b64e99366015ec3f7470855e8",
+      "evidenceSetDigest": "0361b45b60970821fbcb3d277e0282b30487915e815b7280229acd2c3bfa50bd",
       "firstRejected": null,
       "reasonCode": "rvr.recompute.identical",
       "recomputationStatus": "REPRODUCED",
@@ -70,7 +70,7 @@
     "LEAN_SPHINCS_AARCH64_REPRODUCED": {
       "claimDigest": "db90f81a244a4126964c5eccad3074f740540b9350dbee1925cfd548b9adb0da",
       "evaluationPerformed": true,
-      "evidenceSetDigest": "1e0ca3acf6091a0293310039a6cd4024b8b6fa3ab3bd9d15fba5b9d9dfb993b7",
+      "evidenceSetDigest": "539150f5c02806979324c779ef8d9bc0bcfb41c49e7027993a9ad3051ac1ba22",
       "firstRejected": null,
       "reasonCode": "rvr.recompute.identical",
       "recomputationStatus": "REPRODUCED",
@@ -81,7 +81,7 @@
     "LEAN_SPHINCS_X86_64_REPRODUCED": {
       "claimDigest": "db90f81a244a4126964c5eccad3074f740540b9350dbee1925cfd548b9adb0da",
       "evaluationPerformed": true,
-      "evidenceSetDigest": "9a03124aa559422991ea8eae8c0346bc8d6220a13e6d583a8ae0459d2eda0cfb",
+      "evidenceSetDigest": "f088c3a78bb6113584957a56740a0381bb538466ac080a5a063197fb7093b927",
       "firstRejected": null,
       "reasonCode": "rvr.recompute.identical",
       "recomputationStatus": "REPRODUCED",
@@ -100,7 +100,7 @@
     "UNVERIFIABLE_BUILD_FAILED_REPRODUCED": {
       "claimDigest": "db90f81a244a4126964c5eccad3074f740540b9350dbee1925cfd548b9adb0da",
       "evaluationPerformed": true,
-      "evidenceSetDigest": "c05fe7d9b66b5796b1873275a0f4dfe268173b1d51f938b85d0ae32625145a62",
+      "evidenceSetDigest": "ec86b57eb206e1cf89f69fbd38eb23e61b408affbdba0d9dcbea1e9f116991db",
       "firstRejected": null,
       "reasonCode": "rvr.recompute.identical",
       "recomputationStatus": "REPRODUCED",
@@ -111,7 +111,7 @@
     "UNVERIFIABLE_CRASH_REPRODUCED": {
       "claimDigest": "db90f81a244a4126964c5eccad3074f740540b9350dbee1925cfd548b9adb0da",
       "evaluationPerformed": true,
-      "evidenceSetDigest": "e5443be9c6d2ec98681327c53778983218aa20c64916f61e1171553141dea523",
+      "evidenceSetDigest": "cccdec4afa2397ecb9cdede9f4aaca5e8972673163becf5ef670f0a3af22cdff",
       "firstRejected": null,
       "reasonCode": "rvr.recompute.identical",
       "recomputationStatus": "REPRODUCED",
@@ -122,7 +122,7 @@
     "UNVERIFIABLE_OVER_BUDGET_REPRODUCED": {
       "claimDigest": "db90f81a244a4126964c5eccad3074f740540b9350dbee1925cfd548b9adb0da",
       "evaluationPerformed": true,
-      "evidenceSetDigest": "afbd13217b09b5adbf05e384b658941bbc6664c80153fb526da5e78cd433cb57",
+      "evidenceSetDigest": "f0bc4a050ed0ca4a1c335c76e9ac4dacd518f1eb1c8e94f9e0f2f2a347a41ffc",
       "firstRejected": null,
       "reasonCode": "rvr.recompute.identical",
       "recomputationStatus": "REPRODUCED",
@@ -133,7 +133,7 @@
     "UNVERIFIABLE_REPLAY_UNAVAILABLE_REPRODUCED": {
       "claimDigest": "db90f81a244a4126964c5eccad3074f740540b9350dbee1925cfd548b9adb0da",
       "evaluationPerformed": true,
-      "evidenceSetDigest": "6b5efac4f3b268664f1c45f71c83d20dc2402649e69bd5a75a6f292919b6c184",
+      "evidenceSetDigest": "3ceb3d446f98cacbcbbd540e4389e71999a5e64e8c2e7848f2a7d870f3a8de85",
       "firstRejected": null,
       "reasonCode": "rvr.recompute.identical",
       "recomputationStatus": "REPRODUCED",
@@ -143,6 +143,7 @@
     }
   },
   "gates": {
+    "BUILD_MODE_BEFORE_FALLBACK_CONTROLS": "rvr.lean-proof-replay.v0.gate.build_mode_mismatch",
     "BUILD_MODE_MISMATCH": "rvr.lean-proof-replay.v0.gate.build_mode_mismatch",
     "CLAIM_TARGETS_UNSORTED": "rvr.lean-proof-replay.v0.gate.claim_malformed",
     "DEPENDENCY_MISSING": "rvr.lean-proof-replay.v0.gate.dependency_off_pin",
@@ -155,11 +156,14 @@
     "MEMBER_SET_INCOMPLETE": "rvr.gate.schema_invalid",
     "NEGATIVE_CONTROL_ACCEPTED": "rvr.lean-proof-replay.v0.gate.checker_unsound",
     "NEGATIVE_CONTROL_WRONG_REASON": "rvr.lean-proof-replay.v0.gate.checker_unsound",
+    "OTHER_TOOL_AFTER_OVER_BUDGET_WITHOUT_CONTROLS": "rvr.lean-proof-replay.v0.gate.fallback_control_failed",
+    "PROJECTION_BEFORE_PAYLOAD": "rvr.gate.result_projection_mismatch",
     "PROJECTION_MISMATCH": "rvr.gate.result_projection_mismatch",
     "SAME_TOOL_AFTER_CRASH": "rvr.lean-proof-replay.v0.gate.fallback_malformed",
     "TABLE_AFTER_FAILED_BUILD": "rvr.gate.evidence_closure_incomplete",
     "TABLE_ROW_DUPLICATED": "rvr.lean-proof-replay.v0.gate.table_coverage_mismatch",
     "TABLE_ROW_MISSING": "rvr.lean-proof-replay.v0.gate.table_coverage_mismatch",
+    "TOOL_IDENTITY_MISMATCH": "rvr.lean-proof-replay.v0.gate.tool_identity_mismatch",
     "TOOL_WITHOUT_CONTROLS": "rvr.lean-proof-replay.v0.gate.tool_not_allowed",
     "WRONG_PAYLOAD_BYTES": "rvr.gate.identity_mismatch"
   },

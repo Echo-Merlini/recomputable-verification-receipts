@@ -34,7 +34,7 @@ class LeanProofReplayProfileTests(unittest.TestCase):
             self.assertFalse(cases[name]["evaluationPerformed"])
         self.assertEqual(cases["HIDDEN_INPUT_COUNTERFACTUAL"], {"ifHonoured": "VERIFIED", "withoutInput": "UNVERIFIABLE"})
         self.assertEqual(report["semanticCases"]["passed"], 18)
-        self.assertEqual(report["gateCases"]["passed"], 19)
+        self.assertEqual(report["gateCases"]["passed"], 23)
 
 
 if __name__ == "__main__":

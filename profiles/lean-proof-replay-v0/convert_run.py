@@ -7,7 +7,8 @@ the evidence members as exact rvr-canonical-json-v0 bytes.
 
     python3 convert_run.py RUN.json OUT_DIR
 
-RUN.json names the logs and the run's fixed facts (subject, toolchain, dependencies, build, controls). The logs are
+RUN.json names the logs and the run's fixed facts (subject, toolchain, dependencies, build, controls with each tool's
+pinned identity) and the observed dependency checkouts with where they were read ('observed', 'observedSource'). The logs are
 kept in the run's full set, outside this package. Classification of a log line:
   "<m> replayed in N s"                      -> ACCEPTED
   "<m> did not replay within the budget"     -> OVER_BUDGET
@@ -125,9 +126,11 @@ def main(run_path, out_dir):
         'verdict-table': {'schema': 'rvr.lean-proof-replay.verdict-table.v0', 'rows': rows},
         'controls': {'schema': 'rvr.lean-proof-replay.controls.v0',
                      'tools': sorted(run['controls'], key=lambda t: t['tool'])},
-        'dependency-check': {'schema': 'rvr.lean-proof-replay.dependency-check.v0',
-                             'packages': sorted(({'name': n, 'pinned': r, 'checkedOut': r}
-                                                 for n, r in run['dependencies']), key=lambda d: d['name'])},
+        # checkedOut is OBSERVED, never copied from the pin: run['observed'] holds [name, pinned, checkedOut] as read from
+        # each package checkout (git rev-parse HEAD), and run['observedSource'] says where it was read.
+        'dependency-check': {'schema': 'rvr.lean-proof-replay.dependency-check.v0', 'source': run['observedSource'],
+                             'packages': sorted(({'name': n, 'pinned': pin, 'checkedOut': seen}
+                                                 for n, pin, seen in run['observed']), key=lambda d: d['name'])},
         'build-result': {'schema': 'rvr.lean-proof-replay.build-result.v0', 'mode': run['builtFrom'],
                          'command': run['buildCommand'], 'succeeded': run['buildSucceeded'],
                          'archiveSha256': run.get('archiveSha256')},

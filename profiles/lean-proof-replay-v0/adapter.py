@@ -49,7 +49,14 @@ MEMBER_SCHEMA = {
     "verdict-table": "#/$defs/verdictTable",
 }
 UNAVAILABLE_REASON = "rvr.lean-proof-replay.v0.evidence_unavailable"
-ALLOWED_TOOLS = ("leanchecker", "leanvm-kernel-replay")
+# Allowed replay tools and their pinned identities (SPEC 6). leanchecker is the one shipped with the claim's toolchain
+# release, so its identity is that release; the single-module replay is leanVM's formal/tools/KernelReplay.lean at
+# leanVM 1dc25498 (Apache-2.0), pinned by the SHA-256 of that source file.
+TOOL_IDENTITY = {
+    "leanchecker": "toolchain-release",
+    "leanvm-kernel-replay": "sha256:718c59abfd093f765ee28bba2d8b7352ce83a00744238f00d03d4fd40dd5debc",
+}
+ALLOWED_TOOLS = tuple(TOOL_IDENTITY)
 
 P = "rvr.lean-proof-replay.v0."
 REASON = {
@@ -72,6 +79,7 @@ GATE = {
     "coverage": P + "gate.table_coverage_mismatch",
     "tool": P + "gate.tool_not_allowed",
     "fallback": P + "gate.fallback_malformed",
+    "tool_identity": P + "gate.tool_identity_mismatch",
     "claim": P + "gate.claim_malformed",
     "axioms": P + "gate.axioms_report_malformed",
 }
@@ -509,6 +517,8 @@ def evaluate(claim: dict[str, Any], evidence_set: dict[str, Any], payloads: dict
     for entry in tools:
         if entry["tool"] not in ALLOWED_TOOLS:
             raise GateRejected(GATE["tool"], f"tool not allowed: {entry['tool']}")
+        if entry["identity"] != TOOL_IDENTITY[entry["tool"]]:
+            raise GateRejected(GATE["tool_identity"], f"{entry['tool']}: identity {entry['identity']} is not the profile's pin")
         if not (entry["negativeControl"]["rejected"] and entry["negativeControl"]["expectedReason"]):
             raise GateRejected(GATE["unsound"], f"{entry['tool']}: the negative control was not rejected for the expected reason")
         if not is_sorted_unique([c["module"] for c in entry["positiveControls"]]):
@@ -541,9 +551,9 @@ def evaluate(claim: dict[str, Any], evidence_set: dict[str, Any], payloads: dict
         if earlier is not None:
             if row["verdict"] not in ("ACCEPTED", "REJECTED"):
                 raise GateRejected(GATE["fallback"], f"{row['module']}: a row after an earlier attempt must be ACCEPTED or REJECTED")
-            if earlier["verdict"] == "CRASHED":
-                if row["tool"] == earlier["tool"]:
-                    raise GateRejected(GATE["fallback"], f"{row['module']}: after CRASHED the final row must come from another tool")
+            if earlier["verdict"] == "CRASHED" and row["tool"] == earlier["tool"]:
+                raise GateRejected(GATE["fallback"], f"{row['module']}: after CRASHED the final row must come from another tool")
+            if row["tool"] != earlier["tool"]:   # a different tool, after CRASHED or OVER_BUDGET, needs its positive controls
                 positive = controls[row["tool"]]["positiveControls"]
                 if not positive or any(c["verdict"] != "ACCEPTED" for c in positive):
                     raise GateRejected(GATE["fallback_control"], f"{row['tool']}: missing or failed positive controls")
@@ -656,10 +666,12 @@ def recompute(stored: dict[str, Any], candidate_claim: dict[str, Any], candidate
         ctx = resolve_dependencies(envelope, overrides, missing)
     except CannotRecompute as error:
         return cannot(error.reason_code)
+    # RVR v0 section 9: the original receipt, its result digest and projections are validated before candidate payload
+    # availability, so a contradicted receipt is a gate rejection even when a committed payload is also missing.
+    validate_bundle(stored, ctx)
     for member in evidence_members(candidate_evidence):
         if member["status"] == "PRESENT" and member["id"] not in candidate_payloads:
             return cannot(RECOMPUTE["evidence_unavailable"])
-    validate_bundle(stored, ctx)
     if hidden_inputs:
         raise GateRejected(GATE["closure"], "outcome-relevant input outside the evidence closure")
     validate_evidence(candidate_evidence, candidate_payloads, ctx["rvrSchema"], require_payloads=True)
@@ -851,6 +863,9 @@ def run_gate(compare: bool = True) -> dict[str, Any]:
     contradicted["receipt"]["outcome"] = "REFUTED"
     gates["PROJECTION_MISMATCH"] = expect_rejection(
         lambda: recompute(contradicted, claim, x86["evidenceSet"], x86["payloads"]), GATE["projection"])["reasonCode"]
+    contradicted_missing = {k: v for k, v in x86["payloads"].items() if k != "verdict-table"}
+    gates["PROJECTION_BEFORE_PAYLOAD"] = expect_rejection(
+        lambda: recompute(contradicted, claim, x86["evidenceSet"], contradicted_missing), GATE["projection"])["reasonCode"]
     gates["HIDDEN_INPUT"] = expect_rejection(lambda: recompute(
         stored, claim, x86["evidenceSet"], x86["payloads"], hidden_inputs={"treatOverBudgetAsAccepted": True}), GATE["closure"])["reasonCode"]
     # Counterfactual for the hidden input: the same flag, if it were honoured, would turn UNVERIFIABLE into VERIFIED.
@@ -894,6 +909,23 @@ def run_gate(compare: bool = True) -> dict[str, Any]:
         next(r for r in table["rows"] if r["fallbackFrom"])["verdict"] = "CRASHED"
 
     gates["SAME_TOOL_AFTER_CRASH"] = gate_on("verdict-table", same_tool_after_crash, GATE["fallback"])
+    gates["TOOL_IDENTITY_MISMATCH"] = gate_on("controls", lambda c: next(
+        t for t in c["tools"] if t["tool"] == "leanvm-kernel-replay").__setitem__("identity", "sha256:" + "0" * 64), GATE["tool_identity"])
+
+    # Paired: missing fallback controls AND a build-mode mismatch: the build gate (step 3) answers first.
+    no_pos = with_member(payloads, "controls", lambda c: next(t for t in c["tools"] if t["tool"] == "leanvm-kernel-replay").__setitem__("positiveControls", []))
+    both = with_member(no_pos, "build-result", lambda b: b.update({"mode": "CACHE", "command": None, "archiveSha256": "a" * 64}))
+    es, pl = evidence_for(both)
+    gates["BUILD_MODE_BEFORE_FALLBACK_CONTROLS"] = expect_rejection(lambda: evaluate(claim, es, pl, ctx), GATE["build_mode"])["reasonCode"]
+
+    # A different tool after OVER_BUDGET needs its positive controls too.
+    def other_tool_after_over(table: dict[str, Any]) -> None:
+        row = next(r for r in table["rows"] if r["module"] == target)
+        row.update({"tool": "leanvm-kernel-replay", "fallbackFrom": {"tool": "leanchecker", "verdict": "OVER_BUDGET"}})
+    over_other = with_member(with_member(payloads, "verdict-table", other_tool_after_over), "controls",
+                             lambda c: next(t for t in c["tools"] if t["tool"] == "leanvm-kernel-replay").__setitem__("positiveControls", []))
+    es, pl = evidence_for(over_other)
+    gates["OTHER_TOOL_AFTER_OVER_BUDGET_WITHOUT_CONTROLS"] = expect_rejection(lambda: evaluate(claim, es, pl, ctx), GATE["fallback_control"])["reasonCode"]
     gates["FALLBACK_ROW_NOT_CONCLUDED"] = gate_on("verdict-table", fallback_row_unchecked, GATE["fallback"])
     not_canonical = dict(payloads)
     not_canonical["controls"] = json.dumps(parse_json(payloads["controls"], "controls"), indent=1).encode()

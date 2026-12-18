@@ -402,7 +402,8 @@
             "required": [
               "tool",
               "negativeControl",
-              "positiveControls"
+              "positiveControls",
+              "identity"
             ],
             "properties": {
               "tool": {
@@ -446,6 +447,10 @@
                     }
                   }
                 }
+              },
+              "identity": {
+                "type": "string",
+                "pattern": "^(toolchain-release|sha256:[0-9a-f]{64})$"
               }
             }
           }
@@ -457,7 +462,8 @@
       "additionalProperties": false,
       "required": [
         "schema",
-        "packages"
+        "packages",
+        "source"
       ],
       "properties": {
         "schema": {
@@ -486,6 +492,10 @@
               }
             }
           }
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^\\S.*$"
         }
       }
     },

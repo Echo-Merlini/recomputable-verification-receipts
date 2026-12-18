@@ -1,1 +1,1 @@
-{"schema":"rvr.lean-proof-replay.controls.v0","tools":[{"negativeControl":{"expectedReason":true,"fixtureSha256":"d77160b7a29f1a684dd187df1777964ed1938a589da7d0ef9a3051d24068ddd7","rejected":true},"positiveControls":[],"tool":"leanchecker"}]}
+{"schema":"rvr.lean-proof-replay.controls.v0","tools":[{"identity":"toolchain-release","negativeControl":{"expectedReason":true,"fixtureSha256":"d77160b7a29f1a684dd187df1777964ed1938a589da7d0ef9a3051d24068ddd7","rejected":true},"positiveControls":[],"tool":"leanchecker"}]}

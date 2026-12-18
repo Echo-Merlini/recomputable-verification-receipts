@@ -24,7 +24,7 @@
   "verificationSpecification": {
     "id": "lean-proof-replay-v0-verification-specification",
     "path": "profiles/lean-proof-replay-v0/SPEC.md",
-    "sha256": "8231cfd50b6039380c2256723068916cf203566177a92be381d35ae4a2ebcce7",
+    "sha256": "8cd99f03b0d4d912678d1b03e804964182d69f47404ca4dc367cc952000298c4",
     "requiredForRecomputation": true
   },
   "conformanceVectorSet": {
@@ -33,13 +33,13 @@
       {
         "id": "vector-vectors-json",
         "path": "profiles/lean-proof-replay-v0/vectors.json",
-        "sha256": "8df8ea36a8062af0c37a94d5ba9b827668bcee9279d894c35072d0311e96a255",
+        "sha256": "25f782ad5a9bbd4be318cde2aa270cbad080dcbbdf2a5db2325adfb3eb4804a4",
         "requiredForRecomputation": false
       },
       {
         "id": "vector-expected-json",
         "path": "profiles/lean-proof-replay-v0/expected.json",
-        "sha256": "fa308374a0f19a3225529f0a0ca30992ad92e53081ece16decd526baede2dc86",
+        "sha256": "d3ab87ca5d8c94200be03cebec1bc4d9aef774a3eb0d959812b29a577cbaaba8",
         "requiredForRecomputation": false
       },
       {
@@ -57,13 +57,13 @@
       {
         "id": "vector-real-runs-ethlib-c4474ed4-aarch64-controls-json",
         "path": "profiles/lean-proof-replay-v0/real-runs/ethlib-c4474ed4-aarch64/controls.json",
-        "sha256": "4d51ed420c804be51cc81ea729a1ed905824456c09e34288d5de1816de3b6a45",
+        "sha256": "a2a27624fd50b440543a03cd5f1d1cd6606e913bed530c9ba94e181726874324",
         "requiredForRecomputation": false
       },
       {
         "id": "vector-real-runs-ethlib-c4474ed4-aarch64-dependency-check-json",
         "path": "profiles/lean-proof-replay-v0/real-runs/ethlib-c4474ed4-aarch64/dependency-check.json",
-        "sha256": "b8485f0db1c53f8523573dde3d17e16b63fbb40064cdc97eee5911391a4e51de",
+        "sha256": "825fa469eb7262afa922e6c2fbeecc080b68f8977d9ac3230da237119f2e276f",
         "requiredForRecomputation": false
       },
       {
@@ -87,13 +87,13 @@
       {
         "id": "vector-real-runs-ethlib-c4474ed4-x86-64-controls-json",
         "path": "profiles/lean-proof-replay-v0/real-runs/ethlib-c4474ed4-x86_64/controls.json",
-        "sha256": "4d51ed420c804be51cc81ea729a1ed905824456c09e34288d5de1816de3b6a45",
+        "sha256": "a2a27624fd50b440543a03cd5f1d1cd6606e913bed530c9ba94e181726874324",
         "requiredForRecomputation": false
       },
       {
         "id": "vector-real-runs-ethlib-c4474ed4-x86-64-dependency-check-json",
         "path": "profiles/lean-proof-replay-v0/real-runs/ethlib-c4474ed4-x86_64/dependency-check.json",
-        "sha256": "b8485f0db1c53f8523573dde3d17e16b63fbb40064cdc97eee5911391a4e51de",
+        "sha256": "825fa469eb7262afa922e6c2fbeecc080b68f8977d9ac3230da237119f2e276f",
         "requiredForRecomputation": false
       },
       {
@@ -117,13 +117,13 @@
       {
         "id": "vector-real-runs-lean-sphincs-d06a1ad1-aarch64-controls-json",
         "path": "profiles/lean-proof-replay-v0/real-runs/lean-sphincs-d06a1ad1-aarch64/controls.json",
-        "sha256": "59abc99b34c104e7e92ee60d995f3791435841d6b5ae0b8fece26fc75d923679",
+        "sha256": "1aa9b0fbeb2b38ff857238e32932187024233ba0ef93302e7efaae6e659d00c4",
         "requiredForRecomputation": false
       },
       {
         "id": "vector-real-runs-lean-sphincs-d06a1ad1-aarch64-dependency-check-json",
         "path": "profiles/lean-proof-replay-v0/real-runs/lean-sphincs-d06a1ad1-aarch64/dependency-check.json",
-        "sha256": "576045621058cd0f3a80eb431ca96fa80d85f0016f203c363c01bdea50ea2491",
+        "sha256": "89f816ca2b9204846cbe7e229fab3485b32d01a68f5ad1e16e5521bed78ef394",
         "requiredForRecomputation": false
       },
       {
@@ -147,13 +147,13 @@
       {
         "id": "vector-real-runs-lean-sphincs-d06a1ad1-x86-64-controls-json",
         "path": "profiles/lean-proof-replay-v0/real-runs/lean-sphincs-d06a1ad1-x86_64/controls.json",
-        "sha256": "59abc99b34c104e7e92ee60d995f3791435841d6b5ae0b8fece26fc75d923679",
+        "sha256": "1aa9b0fbeb2b38ff857238e32932187024233ba0ef93302e7efaae6e659d00c4",
         "requiredForRecomputation": false
       },
       {
         "id": "vector-real-runs-lean-sphincs-d06a1ad1-x86-64-dependency-check-json",
         "path": "profiles/lean-proof-replay-v0/real-runs/lean-sphincs-d06a1ad1-x86_64/dependency-check.json",
-        "sha256": "576045621058cd0f3a80eb431ca96fa80d85f0016f203c363c01bdea50ea2491",
+        "sha256": "89f816ca2b9204846cbe7e229fab3485b32d01a68f5ad1e16e5521bed78ef394",
         "requiredForRecomputation": false
       },
       {
@@ -163,7 +163,7 @@
         "requiredForRecomputation": false
       }
     ],
-    "digest": "429f28728a2b404c0990562d1191a150aae2333efafb7ccd68b7e7853c027958",
+    "digest": "421336e4aac6c34da1cae9149122e96467864af96738d46127d2a9f865107cb6",
     "digestRule": "sha256-utf8-sorted-path-tab-file-sha256-lf-rows"
   },
   "canonicalByteContract": {
@@ -183,19 +183,19 @@
     {
       "id": "rvr-schema",
       "path": "profiles/lean-proof-replay-v0/rvr.schema.json",
-      "sha256": "011c27548806b29a0ec556211abe236d0352b34c67517fcb7bc138fbb56f02df",
+      "sha256": "f1c43c2add5215a1e166cf70341b199f2511e0971dffdffcd146c9ce5c19dd9d",
       "requiredForRecomputation": true
     }
   ],
   "evidenceSetContract": {
     "schemaPath": "profiles/lean-proof-replay-v0/rvr.schema.json",
-    "schemaSha256": "011c27548806b29a0ec556211abe236d0352b34c67517fcb7bc138fbb56f02df",
+    "schemaSha256": "f1c43c2add5215a1e166cf70341b199f2511e0971dffdffcd146c9ce5c19dd9d",
     "schemaPointer": "#/$defs/evidenceSet",
     "digestRule": "sha256-utf8-rvr-canonical-json-v0-normalized-member-order"
   },
   "canonicalResultContract": {
     "schemaPath": "profiles/lean-proof-replay-v0/rvr.schema.json",
-    "schemaSha256": "011c27548806b29a0ec556211abe236d0352b34c67517fcb7bc138fbb56f02df",
+    "schemaSha256": "f1c43c2add5215a1e166cf70341b199f2511e0971dffdffcd146c9ce5c19dd9d",
     "schemaPointer": "#/$defs/canonicalResult",
     "outcomeProjection": "/outcome",
     "reasonCodeProjection": "/reasonCode"
@@ -235,6 +235,7 @@
       "rvr.lean-proof-replay.v0.gate.fallback_malformed",
       "rvr.lean-proof-replay.v0.gate.member_not_canonical",
       "rvr.lean-proof-replay.v0.gate.table_coverage_mismatch",
+      "rvr.lean-proof-replay.v0.gate.tool_identity_mismatch",
       "rvr.lean-proof-replay.v0.gate.tool_not_allowed"
     ]
   },

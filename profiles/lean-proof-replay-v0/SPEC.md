@@ -132,24 +132,30 @@ its verdict when a later attempt produced the final row:
   then accepted in 1,764 s) or from a different tool.
 
 A row with a `fallbackFrom` MUST be `ACCEPTED` or `REJECTED`. Earlier attempts
-therefore stay visible in the decisive evidence, and coverage stays exact. A
-different fallback tool needs positive controls (5.2); a retry with the same tool
-does not, since its controls are the tool's own.
+therefore stay visible in the decisive evidence, and coverage stays exact.
+Whenever the final row comes from a different tool than the earlier attempt, after
+`CRASHED` or after `OVER_BUDGET`, that tool needs positive controls (5.2). A
+retry with the same tool after `OVER_BUDGET` does not, since its controls are the
+tool's own.
 
 ### 5.2 Controls (decisive)
 
 ```text
 schema  rvr.lean-proof-replay.controls.v0
-tools   [ { tool, negativeControl, positiveControls } ... ]  sorted by tool
+tools   [ { tool, identity, negativeControl, positiveControls } ... ]  sorted by tool
 ```
+
+- `identity` is the tool's identity as pinned in section 6; a different value is
+  a gate rejection.
 
 - `negativeControl` is `{ fixtureSha256, rejected, expectedReason }`: the
   fixture is a theorem added without the kernel's check; `rejected` says the
   tool rejected it; `expectedReason` says it was rejected for that reason (the
   replay of the unchecked declaration), not for another.
 - `positiveControls` is a list of `{ module, verdict }`, sorted by module: for
-  a tool that produced a final row after another tool's `CRASHED`, modules the
-  first tool accepted, replayed again by this tool. Empty otherwise.
+  a tool that produced a final row after another tool's attempt (`CRASHED` or
+  `OVER_BUDGET`), modules the first tool accepted, replayed again by this tool.
+  Empty otherwise.
 
 Every tool that appears in the verdict table, as `tool` or in `fallbackFrom`,
 MUST have exactly one entry here.
@@ -158,11 +164,17 @@ MUST have exactly one entry here.
 
 ```text
 schema    rvr.lean-proof-replay.dependency-check.v0
+source    how checkedOut was observed
 packages  [ { name, pinned, checkedOut } ... ]   sorted by name
 ```
 
 One entry per claim dependency, with the revision the manifest pins and the
-revision that was checked out when the build ran.
+revision that was checked out when the build ran. `checkedOut` is observed, never
+copied from `pinned`: `source` says how (for the vectors, `git rev-parse HEAD` of
+each package checkout in the run's published build archive). Which archive a run
+was read from is provenance, kept outside the evidence (`vectors.json`
+`observedFrom`), so two runs that observed the same revisions keep the same
+evidence.
 
 ### 5.4 Build result (decisive)
 
@@ -199,8 +211,11 @@ The Verification Profile lists the allowed replay tools by id and identity:
 
 | Tool id | Identity |
 |---|---|
-| `leanchecker` | the `leanchecker` of the claim's toolchain release |
-| `leanvm-kernel-replay` | leanVM `formal/tools/KernelReplay.lean`, by its SHA-256 |
+| `leanchecker` | `toolchain-release`: the `leanchecker` shipped with the claim's toolchain release |
+| `leanvm-kernel-replay` | `sha256:718c59abfd093f765ee28bba2d8b7352ce83a00744238f00d03d4fd40dd5debc`: leanVM `formal/tools/KernelReplay.lean` at leanVM `1dc25498` (Apache-2.0), by the SHA-256 of that source file |
+
+Each controls entry carries its tool's identity, and the gate compares it with
+this table.
 
 A run is rejected at the gate, with no outcome, when:
 
@@ -208,7 +223,8 @@ A run is rejected at the gate, with no outcome, when:
 |---|---|
 | `rvr.lean-proof-replay.v0.gate.dependency_off_pin` | `dependency-check` does not list exactly the claim's dependencies, or any `checkedOut` differs from its `pinned` or from the claim's `rev` |
 | `rvr.lean-proof-replay.v0.gate.checker_unsound` | any tool's negative control was not `rejected`, or was rejected for another reason |
-| `rvr.lean-proof-replay.v0.gate.fallback_control_failed` | a tool that produced a final row after another tool's `CRASHED` has no positive controls, or one that is not `ACCEPTED` |
+| `rvr.lean-proof-replay.v0.gate.fallback_control_failed` | a tool that produced a final row after another tool's attempt (`CRASHED` or `OVER_BUDGET`) has no positive controls, or one that is not `ACCEPTED` |
+| `rvr.lean-proof-replay.v0.gate.tool_identity_mismatch` | a controls entry's `identity` is not the identity pinned for its tool |
 | `rvr.lean-proof-replay.v0.gate.build_mode_mismatch` | `build-result.mode` differs from the claim's `builtFrom.mode`, or (`CACHE`) its `archiveSha256` differs from the claim's |
 | `rvr.lean-proof-replay.v0.gate.table_coverage_mismatch` | the table's modules are not exactly the claim's targets, one row each |
 | `rvr.lean-proof-replay.v0.gate.tool_not_allowed` | a row or a control names a tool the profile does not allow, or a tool in the table has no controls entry |
@@ -227,7 +243,8 @@ Given the claim, the evidence set and its payloads, in order:
 0. Schema and closure gates (RVR v0 section 9): members, media types,
    canonical bytes, lengths and digests.
 1. `dependency-check`: gate `dependency_off_pin` (section 6).
-2. `controls`: gates `checker_unsound`, then `fallback_control_failed`.
+2. `controls`: gates `tool_not_allowed`, `tool_identity_mismatch`, then
+   `checker_unsound`.
 3. `build-result`: gate `build_mode_mismatch`.
 4. If `build-result.succeeded` is `false`: the table MUST be `UNAVAILABLE`
    (otherwise gate `rvr.gate.evidence_closure_incomplete`); the outcome is
@@ -235,7 +252,8 @@ Given the claim, the evidence set and its payloads, in order:
 5. If `verdict-table` is `UNAVAILABLE` (the build succeeded):
    `UNVERIFIABLE / rvr.lean-proof-replay.v0.replay_evidence_unavailable`.
 6. `verdict-table`: gates `table_coverage_mismatch`, `tool_not_allowed`,
-   `fallback_malformed`.
+   `fallback_malformed`, then `fallback_control_failed` (it needs the table to
+   know which tool produced a row after another's attempt).
 7. Any `REJECTED` row: `REFUTED / rvr.lean-proof-replay.v0.module_rejected`.
 8. Otherwise any `OVER_BUDGET` or `CRASHED` row:
    `UNVERIFIABLE / rvr.lean-proof-replay.v0.not_checked`.
@@ -283,8 +301,11 @@ reach are `null`. A result whose counts contradict its outcome (for example
 
 ## 9. Recomputation and agreement between runs
 
-Recomputing a receipt follows RVR v0 section 9. Two independent runs of the same
-claim agree at two levels:
+Recomputing a receipt follows RVR v0 section 9, in its order: the original
+receipt, its result digest and its projections are validated before candidate
+payload availability, so a receipt whose outcome contradicts its result is a gate
+rejection (`rvr.gate.result_projection_mismatch`) even when a committed payload
+is also missing. Two independent runs of the same claim agree at two levels:
 
 - **Outcome agreement:** equal claim, profile and result digests.
 - **REPRODUCED:** the above, and an equal evidence-set digest.
@@ -295,7 +316,7 @@ another architecture.
 
 ## 10. Vectors
 
-`vectors.json` names three real runs, whose claim and evidence objects are in
+`vectors.json` names four real runs, whose claim and evidence objects are in
 `real-runs/`, built from the runs' logs by `convert_run.py`:
 
 - EthLib `c4474ed4`, x86_64, built from source: 2,329 targets, `VERIFIED`;
