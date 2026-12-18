@@ -1,0 +1,22 @@
+{
+ "valid": true,
+ "signature_valid": true,
+ "payload_hash": "ffb1e91d8c71170a3b3f9383dc7bfe9274204d0b13f36d0ea4dfcd2ae1a1b4b1",
+ "anchor_seq": 117,
+ "anchor_root": "6cf32e7d4dbe43b530d6564a07df095c39848037b4561a398101865698bfde25",
+ "anchor_size": 292,
+ "near_anchor_tx": "5WyHWEe7s1pL7qhG9vxGD7fykRN5jeb93HVN2Y6ihLTZ",
+ "leaf_data": "10572f51317f4e463669f06a12b9b9e804fcf46f6b15cb5f4bf68372fa11be2861d0ea3c459691f6a1f2dad54d53c93a2437dd0bcd470f0d68787d85b3c0db4bde18ec4fefb9b63e00ffb1e91d8c71170a3b3f9383dc7bfe9274204d0b13f36d0ea4dfcd2ae1a1b4b10000000000000000000000000000000000000000000000000000000000000000000000000000011d",
+ "leaf_len": 145,
+ "merkle_path": [
+  "d0f10396864ef300ed99ea77e0c5a946bdeb68053efa821c53d6eb18a6f9a7f5",
+  "bfe6843cd8f1b12425820042d7dfb8905023609d5d56eddb853f404be02cf869",
+  "bfa0260068cfd9b02eeb79aa964c8e7dcfef70a9a68c6c52faf34269f3256f49",
+  "5a48e2db6df1dd9973b66672686e84d28169cd2cc6dd085db53fad001eded2b7"
+ ],
+ "timestamp_utc": 1795898242,
+ "issuer_id": "notary-node.near",
+ "log_index": 481,
+ "anchor_index": 290,
+ "tx_verified_on_chain": true
+}

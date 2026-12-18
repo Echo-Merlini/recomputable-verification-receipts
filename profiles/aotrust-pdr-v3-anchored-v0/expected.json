@@ -1,0 +1,113 @@
+{
+  "schema": "rvr.aotrust-pdr-anchored.expected-results.v0",
+  "cases": {
+    "REPRODUCED": {
+      "verificationOutcome": "VERIFIED",
+      "verificationReasonCode": "aotrust.pdr.v0.receipt_verified",
+      "recomputationStatus": "REPRODUCED",
+      "evaluationPerformed": true,
+      "signatureCheck": "VALID",
+      "leafCheck": "MATCH",
+      "inclusionCheck": "MATCH",
+      "anchorCheck": "MATCH"
+    },
+    "DIVERGED": {
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "aotrust.pdr.v0.signature_invalid",
+      "recomputationStatus": "DIVERGED",
+      "evaluationPerformed": true,
+      "signatureCheck": "INVALID"
+    },
+    "UNVERIFIABLE_REPRODUCED": {
+      "verificationOutcome": "UNVERIFIABLE",
+      "verificationReasonCode": "aotrust.pdr.v0.required_evidence_unavailable",
+      "recomputationStatus": "REPRODUCED",
+      "evaluationPerformed": true,
+      "signatureCheck": "NOT_PERFORMED",
+      "leafCheck": "NOT_PERFORMED",
+      "inclusionCheck": "NOT_PERFORMED",
+      "anchorCheck": "NOT_PERFORMED"
+    },
+    "PDR_RECEIPT_UNAVAILABLE_REPRODUCED": {
+      "verificationOutcome": "UNVERIFIABLE",
+      "verificationReasonCode": "aotrust.pdr.v0.required_evidence_unavailable",
+      "recomputationStatus": "REPRODUCED",
+      "evaluationPerformed": true,
+      "signatureCheck": "NOT_PERFORMED",
+      "leafCheck": "NOT_PERFORMED",
+      "inclusionCheck": "NOT_PERFORMED",
+      "anchorCheck": "NOT_PERFORMED"
+    },
+    "CANNOT_RECOMPUTE": {
+      "recomputationStatus": "CANNOT_RECOMPUTE",
+      "reasonCode": "rvr.recompute.committed_evidence_unavailable",
+      "evaluationPerformed": false
+    },
+    "NORMATIVE_DEPENDENCY_CANNOT_RECOMPUTE": {
+      "recomputationStatus": "CANNOT_RECOMPUTE",
+      "reasonCode": "rvr.recompute.normative_dependency_unavailable",
+      "evaluationPerformed": false
+    },
+    "TAMPERED_PROFILE_CONSTRAINTS_PIN": {
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.identity_mismatch",
+      "constraintsApplied": false
+    },
+    "HIDDEN_AMBIENT_INPUT_REJECTED": {
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.evidence_closure_incomplete",
+      "evaluationPerformed": false
+    },
+    "LEAF_MUTATION_DIVERGED": {
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "aotrust.pdr.v0.leaf_mismatch",
+      "recomputationStatus": "DIVERGED",
+      "evaluationPerformed": true,
+      "signatureCheck": "VALID",
+      "leafCheck": "MISMATCH",
+      "inclusionCheck": "NOT_PERFORMED"
+    },
+    "INCLUSION_MUTATION_DIVERGED": {
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "aotrust.pdr.v0.inclusion_mismatch",
+      "recomputationStatus": "DIVERGED",
+      "evaluationPerformed": true,
+      "signatureCheck": "VALID",
+      "leafCheck": "MATCH",
+      "inclusionCheck": "MISMATCH"
+    },
+    "ANCHOR_ROOT_MUTATION_DIVERGED": {
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "aotrust.pdr.v0.anchor_root_mismatch",
+      "recomputationStatus": "DIVERGED",
+      "evaluationPerformed": true,
+      "inclusionCheck": "MATCH",
+      "anchorCheck": "MISMATCH"
+    },
+    "ANCHOR_SEQ_MUTATION_DIVERGED": {
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "aotrust.pdr.v0.anchor_root_mismatch",
+      "recomputationStatus": "DIVERGED",
+      "evaluationPerformed": true,
+      "inclusionCheck": "MATCH",
+      "anchorCheck": "MISMATCH"
+    },
+    "RECEIPT_LENGTH_DIVERGED": {
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "aotrust.pdr.v0.signature_invalid",
+      "recomputationStatus": "DIVERGED",
+      "evaluationPerformed": true,
+      "signatureCheck": "NOT_PERFORMED"
+    },
+    "DEPENDENCY_IDENTITY_MISMATCH": {
+      "recomputationStatus": "CANNOT_RECOMPUTE",
+      "reasonCode": "rvr.recompute.normative_dependency_identity_mismatch",
+      "evaluationPerformed": false
+    },
+    "PROJECTION_NEGATIVE_CONTROL": {
+      "gateStatus": "REJECTED",
+      "reasonCode": "rvr.gate.result_projection_mismatch"
+    }
+  },
+  "semanticFailures": 6
+}

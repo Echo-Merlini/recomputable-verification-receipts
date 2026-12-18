@@ -1,0 +1,171 @@
+{
+  "schema": "rvr.verification-profile.v0",
+  "profileId": "brainchain-erc8510-day-record-v0",
+  "profileSchemaContract": {
+    "manifest": {
+      "id": "verification-profile-manifest-schema",
+      "path": "conformance/rvr-v0/verification-profile-manifest.schema.json",
+      "sha256": "148afeb484d3866c1caae82e574182c1b748dd461dfaeb1d8095ecf4905690c1",
+      "requiredForRecomputation": true
+    },
+    "constraints": {
+      "id": "brainchain-erc8510-day-record-v0-profile-schema",
+      "path": "profiles/brainchain-erc8510-day-record-v0/profile.schema.json",
+      "sha256": "a6d1c742fa3cc5207eddec0e0402a3f19f638a5a89c4a4ae0e57529836793977",
+      "requiredForRecomputation": true
+    }
+  },
+  "dependencyResolution": {
+    "base": "SUPPLIED_PROFILE_PACKAGE_ROOT",
+    "pathFormat": "relative-posix-no-empty-dot-dotdot-or-colon-segments",
+    "locatorRole": "NORMATIVE_PACKAGE_RELATIVE_PATH",
+    "verificationOrder": "resolve-read-sha256-match-use"
+  },
+  "verificationSpecification": {
+    "id": "brainchain-erc8510-day-record-v0-verification-specification",
+    "path": "profiles/brainchain-erc8510-day-record-v0/SPEC.md",
+    "sha256": "65102d64be58e395bdd442dfc447d249612721a9251e162c77f57ccfb0617e35",
+    "requiredForRecomputation": true
+  },
+  "conformanceVectorSet": {
+    "id": "brainchain-erc8510-day-record-v0-vectors",
+    "members": [
+      {
+        "id": "brainchain-erc8510-day-record-v0-expected-results",
+        "path": "profiles/brainchain-erc8510-day-record-v0/expected.json",
+        "sha256": "d17e0d39a3e5da5e7947e992a660cd50b628d013bb5ebb414b455f130ceb2194",
+        "requiredForRecomputation": false
+      },
+      {
+        "id": "brainchain-erc8004-registration",
+        "path": "profiles/brainchain-erc8510-day-record-v0/upstream/brainchain.json",
+        "sha256": "ba5e8b91434854969526c8a50cc79bfe37e0a2f6de6ebfc304067abdd5e341bf",
+        "requiredForRecomputation": true
+      },
+      {
+        "id": "brainchain-chain-274663-capture",
+        "path": "profiles/brainchain-erc8510-day-record-v0/upstream/chain-274663-capture.json",
+        "sha256": "f492c868d4a8af5f4e51360d707d0d30332c87f1869e766394ae2415621afb93",
+        "requiredForRecomputation": false
+      },
+      {
+        "id": "brainchain-day-list-2026-11-19",
+        "path": "profiles/brainchain-erc8510-day-record-v0/upstream/day-list-2026-11-19.json",
+        "sha256": "4ff43234fcc1c0a93be8ec640eb25eb81f12ea89f8ca7ce238b10db7d6acab3e",
+        "requiredForRecomputation": false
+      },
+      {
+        "id": "brainchain-day-list-2026-11-24",
+        "path": "profiles/brainchain-erc8510-day-record-v0/upstream/day-list-2026-11-24.json",
+        "sha256": "cef0a950f1f7aeca284da37da58687d9baa75dde5bef97a1b75f091bb2b1dc75",
+        "requiredForRecomputation": false
+      },
+      {
+        "id": "erc-8510-specification",
+        "path": "profiles/brainchain-erc8510-day-record-v0/upstream/erc-8510/erc-8510.md",
+        "sha256": "765f006bccb5ec72da734e6687d696253dadc43d4524dd99ecb6e5b194dcf5a6",
+        "requiredForRecomputation": false
+      },
+      {
+        "id": "erc-8510-reference-reader",
+        "path": "profiles/brainchain-erc8510-day-record-v0/upstream/erc-8510/receipts.mjs",
+        "sha256": "ab1539f86f6c9449927b64dc9aeec36d390009b2354416ba8b682c9697336f7b",
+        "requiredForRecomputation": false
+      },
+      {
+        "id": "erc-8510-vectors",
+        "path": "profiles/brainchain-erc8510-day-record-v0/upstream/erc-8510/vectors.json",
+        "sha256": "bd22e68103582ed5fb087657bd4e2cbb2eac521f2ab642ee603b08c3e3a26b62",
+        "requiredForRecomputation": false
+      },
+      {
+        "id": "brainchain-erc8510-day-record-v0-verification-vectors",
+        "path": "profiles/brainchain-erc8510-day-record-v0/vectors.json",
+        "sha256": "4e10b230db2d8dc3863adf7b92c43a41b276cfdf229631be323cffe8233f0143",
+        "requiredForRecomputation": false
+      }
+    ],
+    "digest": "950e33ef8b461288ff107d59dcb49031e2b3f9d0711ef299d737ce4d90439392",
+    "digestRule": "sha256-utf8-sorted-path-tab-file-sha256-lf-rows"
+  },
+  "canonicalByteContract": {
+    "id": "rvr-canonical-json-v0",
+    "encoding": "UTF-8",
+    "domain": "null-boolean-unicode-scalar-string-array-object",
+    "objectKeyOrder": "unicode-scalar-value-ascending",
+    "arrayOrder": "preserved-with-duplicates",
+    "unicode": "scalar-values-only-no-normalization",
+    "numbers": "forbidden",
+    "stringEscaping": "rvr-json-string-escaping-v0",
+    "solidus": "literal",
+    "lineSeparators": "U+2028-and-U+2029-literal",
+    "whitespace": "none"
+  },
+  "schemaContracts": [
+    {
+      "id": "rvr-schema",
+      "path": "profiles/brainchain-erc8510-day-record-v0/rvr.schema.json",
+      "sha256": "a1c3a433a42f351506b8f62179621f23df462f25aac044cbf2215b23224154fa",
+      "requiredForRecomputation": true
+    }
+  ],
+  "evidenceSetContract": {
+    "schemaPath": "profiles/brainchain-erc8510-day-record-v0/rvr.schema.json",
+    "schemaSha256": "a1c3a433a42f351506b8f62179621f23df462f25aac044cbf2215b23224154fa",
+    "schemaPointer": "#/$defs/evidenceSet",
+    "digestRule": "sha256-utf8-rvr-canonical-json-v0-normalized-member-order"
+  },
+  "canonicalResultContract": {
+    "schemaPath": "profiles/brainchain-erc8510-day-record-v0/rvr.schema.json",
+    "schemaSha256": "a1c3a433a42f351506b8f62179621f23df462f25aac044cbf2215b23224154fa",
+    "schemaPointer": "#/$defs/canonicalResult",
+    "outcomeProjection": "/outcome",
+    "reasonCodeProjection": "/reasonCode"
+  },
+  "resultHashRules": {
+    "algorithm": "SHA-256",
+    "input": "rvr-canonical-json-v0(canonicalResult)",
+    "encoding": "UTF-8-exactly-once",
+    "output": "lowercase-hex-no-prefix"
+  },
+  "reasonCodeNamespace": {
+    "verification": [
+      "brainchain.erc8510.v0.receipt_recorded",
+      "brainchain.erc8510.v0.receipt_invalid",
+      "brainchain.erc8510.v0.signer_not_pinned",
+      "brainchain.erc8510.v0.list_invalid",
+      "brainchain.erc8510.v0.receipt_not_in_list",
+      "brainchain.erc8510.v0.record_missing",
+      "brainchain.erc8510.v0.record_not_from_publisher",
+      "brainchain.erc8510.v0.record_before_close",
+      "brainchain.erc8510.v0.record_root_mismatch",
+      "brainchain.erc8510.v0.record_position_mismatch"
+    ],
+    "recomputation": [
+      "rvr.recompute.identical",
+      "rvr.recompute.canonical_result_diverged",
+      "rvr.recompute.normative_dependency_unavailable",
+      "rvr.recompute.normative_dependency_identity_mismatch",
+      "rvr.recompute.committed_evidence_unavailable"
+    ],
+    "gateRejections": [
+      "rvr.gate.schema_invalid",
+      "rvr.gate.identity_mismatch",
+      "rvr.gate.result_projection_mismatch",
+      "rvr.gate.evidence_closure_incomplete",
+      "brainchain.erc8510.v0.gate.capture_inconsistent"
+    ]
+  },
+  "externalContextPolicy": {
+    "mode": "COMMITTED_SNAPSHOTS_ONLY",
+    "ambientInputs": "FORBIDDEN",
+    "immutableCommitments": [
+      "brainchain-erc8510-committed-chain-capture",
+      "eip155:274663",
+      "brainchain-records-contract:0x770d6756ca8a1627fff01b846383b13d6fa0c514",
+      "erc-8510:kurokawasato/ERCs@877bacb487014894755306701ca5b5a94b2cfba8",
+      "erc-8004:eip155:4663:0x8004a169fb4a3325136eb29fa0ceb6d2e539a432#20423",
+      "erc-8004:eip155:4663:0x8004a169fb4a3325136eb29fa0ceb6d2e539a432#20726"
+    ]
+  }
+}
