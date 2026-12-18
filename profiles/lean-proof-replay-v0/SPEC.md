@@ -1,8 +1,6 @@
 # RVR Lean proof replay profile v0
 
-Status: DRAFT, for review. Not yet a pinned profile: no adapter, schemas,
-vectors or manifest yet, and no digests. Sections marked TO WRITE are planned,
-not specified.
+Status: experimental external profile, for review.
 
 ## 1. Authority and scope
 
@@ -208,13 +206,16 @@ A run is rejected at the gate, with no outcome, when:
 
 | Gate reason | Condition |
 |---|---|
-| `lean.v0.gate.dependency_off_pin` | `dependency-check` does not list exactly the claim's dependencies, or any `checkedOut` differs from its `pinned` or from the claim's `rev` |
-| `lean.v0.gate.checker_unsound` | any tool's negative control was not `rejected`, or was rejected for another reason |
-| `lean.v0.gate.fallback_control_failed` | a tool that produced a final row after another tool's `CRASHED` has no positive controls, or one that is not `ACCEPTED` |
-| `lean.v0.gate.build_mode_mismatch` | `build-result.mode` differs from the claim's `builtFrom.mode`, or (`CACHE`) its `archiveSha256` differs from the claim's |
-| `lean.v0.gate.table_coverage_mismatch` | the table's modules are not exactly the claim's targets, one row each |
-| `lean.v0.gate.tool_not_allowed` | a row or a control names a tool the profile does not allow, or a tool in the table has no controls entry |
-| `lean.v0.gate.fallback_malformed` | a `fallbackFrom` breaks 5.1 |
+| `rvr.lean-proof-replay.v0.gate.dependency_off_pin` | `dependency-check` does not list exactly the claim's dependencies, or any `checkedOut` differs from its `pinned` or from the claim's `rev` |
+| `rvr.lean-proof-replay.v0.gate.checker_unsound` | any tool's negative control was not `rejected`, or was rejected for another reason |
+| `rvr.lean-proof-replay.v0.gate.fallback_control_failed` | a tool that produced a final row after another tool's `CRASHED` has no positive controls, or one that is not `ACCEPTED` |
+| `rvr.lean-proof-replay.v0.gate.build_mode_mismatch` | `build-result.mode` differs from the claim's `builtFrom.mode`, or (`CACHE`) its `archiveSha256` differs from the claim's |
+| `rvr.lean-proof-replay.v0.gate.table_coverage_mismatch` | the table's modules are not exactly the claim's targets, one row each |
+| `rvr.lean-proof-replay.v0.gate.tool_not_allowed` | a row or a control names a tool the profile does not allow, or a tool in the table has no controls entry |
+| `rvr.lean-proof-replay.v0.gate.fallback_malformed` | a `fallbackFrom` breaks 5.1 |
+| `rvr.lean-proof-replay.v0.gate.member_not_canonical` | a member's bytes are not the exact `rvr-canonical-json-v0` encoding of its object |
+| `rvr.lean-proof-replay.v0.gate.claim_malformed` | the claim's dependencies or targets are not unique and sorted |
+| `rvr.lean-proof-replay.v0.gate.axioms_report_malformed` | the axioms report's theorems or axioms are not unique and sorted |
 
 plus RVR v0's generic gates for malformed objects, identity failures,
 contradictory projections and closure failures.
@@ -230,15 +231,15 @@ Given the claim, the evidence set and its payloads, in order:
 3. `build-result`: gate `build_mode_mismatch`.
 4. If `build-result.succeeded` is `false`: the table MUST be `UNAVAILABLE`
    (otherwise gate `rvr.gate.evidence_closure_incomplete`); the outcome is
-   `UNVERIFIABLE / lean.v0.build_failed`.
+   `UNVERIFIABLE / rvr.lean-proof-replay.v0.build_failed`.
 5. If `verdict-table` is `UNAVAILABLE` (the build succeeded):
-   `UNVERIFIABLE / lean.v0.replay_evidence_unavailable`.
+   `UNVERIFIABLE / rvr.lean-proof-replay.v0.replay_evidence_unavailable`.
 6. `verdict-table`: gates `table_coverage_mismatch`, `tool_not_allowed`,
    `fallback_malformed`.
-7. Any `REJECTED` row: `REFUTED / lean.v0.module_rejected`.
+7. Any `REJECTED` row: `REFUTED / rvr.lean-proof-replay.v0.module_rejected`.
 8. Otherwise any `OVER_BUDGET` or `CRASHED` row:
-   `UNVERIFIABLE / lean.v0.not_checked`.
-9. Otherwise every row is `ACCEPTED`: `VERIFIED / lean.v0.all_accepted`.
+   `UNVERIFIABLE / rvr.lean-proof-replay.v0.not_checked`.
+9. Otherwise every row is `ACCEPTED`: `VERIFIED / rvr.lean-proof-replay.v0.all_accepted`.
 
 The `axioms-report`, when present, is validated (shape, sorted, unique names)
 and its digest recorded in the result; it never changes the outcome.
@@ -247,11 +248,11 @@ and its digest recorded in the result; it never changes the outcome.
 
 | Situation | Outcome | Reason code |
 |---|---|---|
-| every target `ACCEPTED`, controls as required, dependencies on pin, build succeeded | `VERIFIED` | `lean.v0.all_accepted` |
-| any target `REJECTED` | `REFUTED` | `lean.v0.module_rejected` |
-| a target `OVER_BUDGET` or `CRASHED`, none `REJECTED` | `UNVERIFIABLE` | `lean.v0.not_checked` |
-| build failed, replay evidence committed `UNAVAILABLE` | `UNVERIFIABLE` | `lean.v0.build_failed` |
-| build succeeded, replay evidence committed `UNAVAILABLE` | `UNVERIFIABLE` | `lean.v0.replay_evidence_unavailable` |
+| every target `ACCEPTED`, controls as required, dependencies on pin, build succeeded | `VERIFIED` | `rvr.lean-proof-replay.v0.all_accepted` |
+| any target `REJECTED` | `REFUTED` | `rvr.lean-proof-replay.v0.module_rejected` |
+| a target `OVER_BUDGET` or `CRASHED`, none `REJECTED` | `UNVERIFIABLE` | `rvr.lean-proof-replay.v0.not_checked` |
+| build failed, replay evidence committed `UNAVAILABLE` | `UNVERIFIABLE` | `rvr.lean-proof-replay.v0.build_failed` |
+| build succeeded, replay evidence committed `UNAVAILABLE` | `UNVERIFIABLE` | `rvr.lean-proof-replay.v0.replay_evidence_unavailable` |
 
 The canonical result is:
 
@@ -262,13 +263,17 @@ reasonCode  projected into the receipt
 evaluation  {
   procedure          lean-proof-replay-v0-procedure
   targets            number of target modules
-  accepted, rejected, overBudget, crashed   counts from the table
-  viaFallback        rows with a fallbackFrom
-  toolsUsed          sorted tool ids that produced final rows
+  accepted, rejected, overBudget, crashed   counts of final rows by verdict
   firstRejected      the first REJECTED module in table order, or null
   axiomsReportSha256 the member's digest, or null when absent
 }
 ```
+
+The result holds what the run concluded, not how it got there: which tool
+produced each final row, and which rows needed an earlier attempt, stay in the
+verdict table. So two runs that reach the same verdicts for the same targets have
+the same canonical result even when one needed a fallback and the other did not;
+they then differ only in the evidence set (section 9).
 
 All counts are canonical unsigned decimal strings. Fields the procedure did not
 reach are `null`. A result whose counts contradict its outcome (for example
@@ -289,24 +294,27 @@ another architecture.
 
 ## 10. Vectors
 
-TO WRITE. Planned:
+`vectors.json` names three real runs, whose claim and evidence objects are in
+`real-runs/`, built from the runs' logs by `convert_run.py`:
 
-- real runs, small: the verdict tables and controls of
-  - EthLib `c4474ed4`, x86_64, built from source (`VERIFIED`);
-  - lean-sphincs `d06a1ad1` `formal/`, x86_64, built from source, 1,747 modules
-    by `leanchecker` and 6 by a single-module replay after `leanchecker` crashed
-    on them (`VERIFIED`);
-  - lean-sphincs `d06a1ad1`, aarch64, built from source with a different C
-    compiler (`VERIFIED`): the same claim with different evidence;
-- the required test pair: two runs that both accept every target, one with the
-  fallback for some modules and one without: outcome agreement, not REPRODUCED;
-- the RVR v0 section 10 falsification cases, applied to this profile: one row
-  changed to `REJECTED` (`DIVERGED`, `REFUTED`); a `CRASHED` row (`UNVERIFIABLE`
-  plus `REPRODUCED`); a missing table (`CANNOT_RECOMPUTE`); an accepted negative
-  control and an off-pin dependency (gate rejections).
+- EthLib `c4474ed4`, x86_64, built from source: 2,329 targets, `VERIFIED`;
+- lean-sphincs `d06a1ad1` `formal/`, x86_64, built from source: 1,753
+  targets, `VERIFIED`; 6 parent modules accepted by `leanvm-kernel-replay` after
+  `leanchecker` crashed on them;
+- lean-sphincs `d06a1ad1`, aarch64, built from source with a different C
+  compiler: `VERIFIED`; the same 6 fallbacks, and
+  `Proof.Qrpm.Assembly.CoreMain` accepted by `leanchecker` after an
+  `OVER_BUDGET` attempt.
+
+The two lean-sphincs runs have the same claim and the same canonical result;
+their evidence differs in one verdict-table row. They agree at the outcome
+level, not at the REPRODUCED level (section 9). The gate also builds, from the
+x86_64 run, the required pair with and without the fallback, and every RVR v0
+section 10 falsification case for this profile; `expected.json` freezes the
+results.
 
 The full sets behind the real runs (logs, build trees, per-run records) are kept
-in a separate dataset and referenced by digest from the provenance members.
+outside this package and referenced by digest from the runs' attestations.
 
 ## 11. Attestation (outside the receipt)
 

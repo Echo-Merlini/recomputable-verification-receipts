@@ -1,0 +1,13 @@
+{
+  "schema": "rvr.lean-proof-replay.conformance-vectors.v0",
+  "realRuns": {
+    "ETHLIB_X86_64_REPRODUCED": "ethlib-c4474ed4-x86_64",
+    "LEAN_SPHINCS_X86_64_REPRODUCED": "lean-sphincs-d06a1ad1-x86_64",
+    "LEAN_SPHINCS_AARCH64_REPRODUCED": "lean-sphincs-d06a1ad1-aarch64"
+  },
+  "mutations": {
+    "rejectedModule": "Proof.Qrpm.Assembly.CoreMain",
+    "crashedModule": "Proof.Certificates.H30"
+  },
+  "fullSets": "Logs, build trees and per-run records behind realRuns are kept outside this package; convert_run.py rebuilds the objects in real-runs/ from the logs."
+}

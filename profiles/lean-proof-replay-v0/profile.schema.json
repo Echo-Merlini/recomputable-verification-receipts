@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Structure follows the reference profiles in pipavlo82/recomputable-verification-receipts (Apache License 2.0), with changes.",
+  "$id": "https://github.com/pipavlo82/recomputable-verification-receipts/profiles/lean-proof-replay-v0/profile.schema.json",
+  "title": "RVR Lean proof replay profile constraints v0",
+  "type": "object",
+  "required": [
+    "schema",
+    "profileId",
+    "profileSchemaContract",
+    "verificationSpecification",
+    "conformanceVectorSet",
+    "schemaContracts",
+    "evidenceSetContract",
+    "canonicalResultContract",
+    "reasonCodeNamespace",
+    "externalContextPolicy"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rvr.verification-profile.v0"
+    },
+    "profileId": {
+      "const": "lean-proof-replay-v0"
+    },
+    "profileSchemaContract": {
+      "type": "object",
+      "properties": {
+        "manifest": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "const": "verification-profile-manifest-schema"
+            },
+            "path": {
+              "const": "conformance/rvr-v0/verification-profile-manifest.schema.json"
+            },
+            "requiredForRecomputation": {
+              "const": true
+            }
+          }
+        },
+        "constraints": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "const": "lean-proof-replay-v0-profile-schema"
+            },
+            "path": {
+              "const": "profiles/lean-proof-replay-v0/profile.schema.json"
+            },
+            "requiredForRecomputation": {
+              "const": true
+            }
+          }
+        }
+      }
+    },
+    "verificationSpecification": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "const": "lean-proof-replay-v0-verification-specification"
+        },
+        "path": {
+          "const": "profiles/lean-proof-replay-v0/SPEC.md"
+        },
+        "requiredForRecomputation": {
+          "const": true
+        }
+      }
+    },
+    "conformanceVectorSet": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "const": "lean-proof-replay-v0-vectors"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "requiredForRecomputation": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "schemaContracts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "const": "rvr-schema"
+          },
+          "path": {
+            "const": "profiles/lean-proof-replay-v0/rvr.schema.json"
+          },
+          "requiredForRecomputation": {
+            "const": true
+          }
+        }
+      }
+    },
+    "evidenceSetContract": {
+      "type": "object",
+      "properties": {
+        "schemaPath": {
+          "const": "profiles/lean-proof-replay-v0/rvr.schema.json"
+        },
+        "schemaPointer": {
+          "const": "#/$defs/evidenceSet"
+        },
+        "digestRule": {
+          "const": "sha256-utf8-rvr-canonical-json-v0-normalized-member-order"
+        }
+      }
+    },
+    "canonicalResultContract": {
+      "type": "object",
+      "properties": {
+        "schemaPath": {
+          "const": "profiles/lean-proof-replay-v0/rvr.schema.json"
+        },
+        "schemaPointer": {
+          "const": "#/$defs/canonicalResult"
+        },
+        "outcomeProjection": {
+          "const": "/outcome"
+        },
+        "reasonCodeProjection": {
+          "const": "/reasonCode"
+        }
+      }
+    },
+    "externalContextPolicy": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "const": "FORBIDDEN_UNLESS_COMMITTED"
+        },
+        "ambientInputs": {
+          "const": "FORBIDDEN"
+        },
+        "immutableCommitments": {
+          "const": []
+        }
+      }
+    }
+  }
+}

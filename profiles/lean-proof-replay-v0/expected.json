@@ -1,0 +1,151 @@
+{
+  "cases": {
+    "ARCHITECTURE_PAIR": {
+      "agreement": "OUTCOME",
+      "rowsDiffering": "1",
+      "sameClaim": true
+    },
+    "AXIOMS_ABSENT_VS_EMPTY": {
+      "absent": null,
+      "emptyDiffers": true,
+      "sameOutcome": true
+    },
+    "CANNOT_RECOMPUTE_COMMITTED_EVIDENCE_UNAVAILABLE": {
+      "evaluationPerformed": false,
+      "reasonCode": "rvr.recompute.committed_evidence_unavailable",
+      "recomputationStatus": "CANNOT_RECOMPUTE"
+    },
+    "CANNOT_RECOMPUTE_MISSING_DEPENDENCY": {
+      "evaluationPerformed": false,
+      "reasonCode": "rvr.recompute.normative_dependency_unavailable",
+      "recomputationStatus": "CANNOT_RECOMPUTE"
+    },
+    "CANNOT_RECOMPUTE_WRONG_DEPENDENCY_BYTES": {
+      "evaluationPerformed": false,
+      "reasonCode": "rvr.recompute.normative_dependency_identity_mismatch",
+      "recomputationStatus": "CANNOT_RECOMPUTE"
+    },
+    "DIVERGED_REFUTED": {
+      "evaluationPerformed": true,
+      "firstRejected": "Proof.Qrpm.Assembly.CoreMain",
+      "reasonCode": "rvr.recompute.canonical_result_diverged",
+      "recomputationStatus": "DIVERGED",
+      "verificationOutcome": "REFUTED",
+      "verificationReasonCode": "rvr.lean-proof-replay.v0.module_rejected"
+    },
+    "ETHLIB_X86_64_REPRODUCED": {
+      "claimDigest": "1fa9292aa35d6902d7e8572f9593e4060f56753a625091ee0c337b920ab9f270",
+      "evaluationPerformed": true,
+      "evidenceSetDigest": "684f8568cb1c654c8f3de8ee6c2733a8166ff23b64e99366015ec3f7470855e8",
+      "firstRejected": null,
+      "reasonCode": "rvr.recompute.identical",
+      "recomputationStatus": "REPRODUCED",
+      "resultDigest": "527c7ec3f4166bded0a24ca39bdfddad0eb70bd14109b022fc7df98ecc81b325",
+      "verificationOutcome": "VERIFIED",
+      "verificationReasonCode": "rvr.lean-proof-replay.v0.all_accepted"
+    },
+    "FALLBACK_PAIR": {
+      "agreement": "OUTCOME"
+    },
+    "HIDDEN_INPUT_COUNTERFACTUAL": {
+      "ifHonoured": "VERIFIED",
+      "withoutInput": "UNVERIFIABLE"
+    },
+    "LEAN_SPHINCS_AARCH64_REPRODUCED": {
+      "claimDigest": "db90f81a244a4126964c5eccad3074f740540b9350dbee1925cfd548b9adb0da",
+      "evaluationPerformed": true,
+      "evidenceSetDigest": "1e0ca3acf6091a0293310039a6cd4024b8b6fa3ab3bd9d15fba5b9d9dfb993b7",
+      "firstRejected": null,
+      "reasonCode": "rvr.recompute.identical",
+      "recomputationStatus": "REPRODUCED",
+      "resultDigest": "9f80aa6ccb7d8db6a6bc1485ede203d1805bb148dcd4ca5beb68372de4fcab88",
+      "verificationOutcome": "VERIFIED",
+      "verificationReasonCode": "rvr.lean-proof-replay.v0.all_accepted"
+    },
+    "LEAN_SPHINCS_X86_64_REPRODUCED": {
+      "claimDigest": "db90f81a244a4126964c5eccad3074f740540b9350dbee1925cfd548b9adb0da",
+      "evaluationPerformed": true,
+      "evidenceSetDigest": "9a03124aa559422991ea8eae8c0346bc8d6220a13e6d583a8ae0459d2eda0cfb",
+      "firstRejected": null,
+      "reasonCode": "rvr.recompute.identical",
+      "recomputationStatus": "REPRODUCED",
+      "resultDigest": "9f80aa6ccb7d8db6a6bc1485ede203d1805bb148dcd4ca5beb68372de4fcab88",
+      "verificationOutcome": "VERIFIED",
+      "verificationReasonCode": "rvr.lean-proof-replay.v0.all_accepted"
+    },
+    "NON_NORMATIVE_MATERIAL_UNAVAILABLE": {
+      "evaluationPerformed": true,
+      "firstRejected": null,
+      "reasonCode": "rvr.recompute.identical",
+      "recomputationStatus": "REPRODUCED",
+      "verificationOutcome": "VERIFIED",
+      "verificationReasonCode": "rvr.lean-proof-replay.v0.all_accepted"
+    },
+    "UNVERIFIABLE_BUILD_FAILED_REPRODUCED": {
+      "claimDigest": "db90f81a244a4126964c5eccad3074f740540b9350dbee1925cfd548b9adb0da",
+      "evaluationPerformed": true,
+      "evidenceSetDigest": "c05fe7d9b66b5796b1873275a0f4dfe268173b1d51f938b85d0ae32625145a62",
+      "firstRejected": null,
+      "reasonCode": "rvr.recompute.identical",
+      "recomputationStatus": "REPRODUCED",
+      "resultDigest": "3905ef410976a168c139cf1623b3a9ffb4ff75eb3675900e79b54f5a1bd2f9a6",
+      "verificationOutcome": "UNVERIFIABLE",
+      "verificationReasonCode": "rvr.lean-proof-replay.v0.build_failed"
+    },
+    "UNVERIFIABLE_CRASH_REPRODUCED": {
+      "claimDigest": "db90f81a244a4126964c5eccad3074f740540b9350dbee1925cfd548b9adb0da",
+      "evaluationPerformed": true,
+      "evidenceSetDigest": "e5443be9c6d2ec98681327c53778983218aa20c64916f61e1171553141dea523",
+      "firstRejected": null,
+      "reasonCode": "rvr.recompute.identical",
+      "recomputationStatus": "REPRODUCED",
+      "resultDigest": "a94de8397fd55b7cb62eb229ce8dc59ec0e48ff349e75f996ec411f1cb4b1ce5",
+      "verificationOutcome": "UNVERIFIABLE",
+      "verificationReasonCode": "rvr.lean-proof-replay.v0.not_checked"
+    },
+    "UNVERIFIABLE_OVER_BUDGET_REPRODUCED": {
+      "claimDigest": "db90f81a244a4126964c5eccad3074f740540b9350dbee1925cfd548b9adb0da",
+      "evaluationPerformed": true,
+      "evidenceSetDigest": "afbd13217b09b5adbf05e384b658941bbc6664c80153fb526da5e78cd433cb57",
+      "firstRejected": null,
+      "reasonCode": "rvr.recompute.identical",
+      "recomputationStatus": "REPRODUCED",
+      "resultDigest": "d7f9cf665ff10c53c952dfdad14351aadf6999420ade1aeb8a25441e3106ade4",
+      "verificationOutcome": "UNVERIFIABLE",
+      "verificationReasonCode": "rvr.lean-proof-replay.v0.not_checked"
+    },
+    "UNVERIFIABLE_REPLAY_UNAVAILABLE_REPRODUCED": {
+      "claimDigest": "db90f81a244a4126964c5eccad3074f740540b9350dbee1925cfd548b9adb0da",
+      "evaluationPerformed": true,
+      "evidenceSetDigest": "6b5efac4f3b268664f1c45f71c83d20dc2402649e69bd5a75a6f292919b6c184",
+      "firstRejected": null,
+      "reasonCode": "rvr.recompute.identical",
+      "recomputationStatus": "REPRODUCED",
+      "resultDigest": "8015586cbbd5d67026ca121ccabc2c5d3a6bbb1fb6dfdec0f0a31459d5104f27",
+      "verificationOutcome": "UNVERIFIABLE",
+      "verificationReasonCode": "rvr.lean-proof-replay.v0.replay_evidence_unavailable"
+    }
+  },
+  "gates": {
+    "BUILD_MODE_MISMATCH": "rvr.lean-proof-replay.v0.gate.build_mode_mismatch",
+    "CLAIM_TARGETS_UNSORTED": "rvr.lean-proof-replay.v0.gate.claim_malformed",
+    "DEPENDENCY_MISSING": "rvr.lean-proof-replay.v0.gate.dependency_off_pin",
+    "DEPENDENCY_OFF_PIN": "rvr.lean-proof-replay.v0.gate.dependency_off_pin",
+    "FALLBACK_POSITIVE_CONTROL_FAILED": "rvr.lean-proof-replay.v0.gate.fallback_control_failed",
+    "FALLBACK_ROW_NOT_CONCLUDED": "rvr.lean-proof-replay.v0.gate.fallback_malformed",
+    "FALLBACK_WITHOUT_POSITIVE_CONTROLS": "rvr.lean-proof-replay.v0.gate.fallback_control_failed",
+    "HIDDEN_INPUT": "rvr.gate.evidence_closure_incomplete",
+    "MEMBER_NOT_CANONICAL": "rvr.lean-proof-replay.v0.gate.member_not_canonical",
+    "MEMBER_SET_INCOMPLETE": "rvr.gate.schema_invalid",
+    "NEGATIVE_CONTROL_ACCEPTED": "rvr.lean-proof-replay.v0.gate.checker_unsound",
+    "NEGATIVE_CONTROL_WRONG_REASON": "rvr.lean-proof-replay.v0.gate.checker_unsound",
+    "PROJECTION_MISMATCH": "rvr.gate.result_projection_mismatch",
+    "SAME_TOOL_AFTER_CRASH": "rvr.lean-proof-replay.v0.gate.fallback_malformed",
+    "TABLE_AFTER_FAILED_BUILD": "rvr.gate.evidence_closure_incomplete",
+    "TABLE_ROW_DUPLICATED": "rvr.lean-proof-replay.v0.gate.table_coverage_mismatch",
+    "TABLE_ROW_MISSING": "rvr.lean-proof-replay.v0.gate.table_coverage_mismatch",
+    "TOOL_WITHOUT_CONTROLS": "rvr.lean-proof-replay.v0.gate.tool_not_allowed",
+    "WRONG_PAYLOAD_BYTES": "rvr.gate.identity_mismatch"
+  },
+  "schema": "rvr.lean-proof-replay.expected-results.v0"
+}
